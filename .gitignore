@@ -1,0 +1,82 @@
+
+# ==========================================
+# AERIS - Sistema de Previsão de Qualidade do Ar
+# ==========================================
+
+# 1. Ambientes virtuais
+.venv/
+venv/
+env/
+ENV/
+
+# 2. Python - cache e arquivos compilados
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# 3. Jupyter Notebook
+.ipynb_checkpoints/
+.profile_default/
+
+# 4. Dados brutos e processados
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Dataset original baixado da UCI
+beijing+multi+site+air+quality+data/
+PRSA2017_Data_20130301-20170228.zip
+
+# 5. Modelos treinados e checkpoints
+models/*.pkl
+models/*.pickle
+models/*.joblib
+models/*.h5
+models/*.keras
+models/*.pt
+models/*.pth
+models/*.onnx
+checkpoints/
+
+# 6. Logs e experimentos
+*.log
+logs/
+mlruns/
+mlartifacts/
+wandb/
+runs/
+
+# 7. Variáveis de ambiente e segredos
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets.json
+
+# 8. Cache de ferramentas
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# 9. Arquivos temporários
+*.tmp
+*.temp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+
+# 10. Configurações locais do VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.example.json

@@ -1,0 +1,20 @@
+# Padronizar quebras de linha
+* text=auto
+
+# Arquivos Python e Jupyter usam LF
+*.py text eol=lf
+*.ipynb text eol=lf
+
+# Arquivos de configuração
+*.txt text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+
+# Arquivos binários
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.zip binary
+*.pkl binary
