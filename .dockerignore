@@ -1,0 +1,6 @@
+**
+!Dockerfile
+!app.py
+!models/
+models/*
+!models/aeris_cvae_lambda3.npz
