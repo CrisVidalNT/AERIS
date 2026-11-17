@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AERIS · Cenários de PM2,5</title>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./assets/chart.umd.min.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="limite faixa">
+      <img class="marca" src="./assets/aeris-logo.png" width="172" alt="AERIS">
+      <span class="estado" id="estado" role="status">Carregando modelo</span>
+    </div>
+  </header>
+
+  <main class="limite principal">
+    <div class="introducao">
+      <div>
+        <h1>PM2,5 ao longo do dia</h1>
+        <p>Gere e compare curvas de 24 horas para diferentes condições de temperatura e vento.</p>
+      </div>
+      <div class="estacao">
+        <span>Estação de referência</span>
+        <strong id="estacao">—</strong>
+      </div>
+    </div>
+
+    <p id="erro" class="erro" role="alert" hidden></p>
+
+    <div class="painel">
+      <aside class="cartao controles" aria-label="Controles da AERIS">
+        <div class="modos" role="group" aria-label="Modo de simulação">
+          <button type="button" data-modo="simulacao"
+                  aria-controls="painel-simulacao" aria-pressed="true">
+            Simulação
+          </button>
+          <button type="button" data-modo="chat"
+                  aria-controls="painel-chat" aria-pressed="false">
+            Chat
+          </button>
+        </div>
+
+        <section id="painel-simulacao">
+          <h2>Condições da simulação</h2>
+          <form id="form-simulacao">
+            <fieldset disabled>
+              <label for="temperatura">Temperatura média</label>
+              <div class="campo">
+                <input id="temperatura" type="number" step="any"
+                       aria-describedby="unidade-temperatura" required>
+                <span id="unidade-temperatura">°C</span>
+              </div>
+
+              <label for="vento">Velocidade média do vento</label>
+              <div class="campo">
+                <input id="vento" type="number" min="0" step="any"
+                       aria-describedby="unidade-vento" required>
+                <span id="unidade-vento">m/s</span>
+              </div>
+
+              <button class="acao gerar" type="submit">Gerar cenários</button>
+            </fieldset>
+          </form>
+        </section>
+
+        <section id="painel-chat" hidden>
+          <h2>Chat de cenários</h2>
+          <ul id="historico" class="historico" role="log" aria-label="Conversa com a AERIS">
+            <li class="mensagem aeris">
+              <strong>AERIS</strong>
+              <p>Envie “18 °C e vento de 2 m/s” para começar. Depois, altere uma condição por vez para comparar os picos.</p>
+            </li>
+          </ul>
+
+          <form id="form-chat">
+            <fieldset disabled>
+              <label for="pergunta">Sua mensagem</label>
+              <div class="envio">
+                <input id="pergunta" type="text" autocomplete="off"
+                       placeholder="E com vento de 4 m/s?" required>
+                <button class="acao" type="submit">Enviar</button>
+              </div>
+            </fieldset>
+          </form>
+        </section>
+      </aside>
+
+      <section class="cartao resultados" aria-labelledby="titulo-perfis">
+        <h2 id="titulo-perfis">Perfis horários</h2>
+        <p id="condicoes-atuais" class="meta" aria-live="polite"></p>
+
+        <ul class="legenda" aria-label="Legenda do gráfico">
+          <li>Cenário 1</li>
+          <li>Cenário 2</li>
+          <li>Cenário 3</li>
+        </ul>
+
+        <div class="grafico">
+          <canvas id="curvas" role="img"
+                  aria-label="Concentração simulada de PM2,5 ao longo de 24 horas">
+          </canvas>
+        </div>
+
+        <div class="picos">
+          <h3 id="titulo-picos">Picos por cenário</h3>
+          <p id="base-comparacao" class="meta" hidden></p>
+          <div class="tabela-scroll" role="region" aria-label="Tabela de picos" tabindex="0">
+            <table id="tabela-picos">
+              <thead><tr></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
