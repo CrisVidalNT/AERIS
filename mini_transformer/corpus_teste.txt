@@ -1,0 +1,8 @@
+A AERIS gera perfis de PM2,5 usando redes neurais.
+O vento influencia a dispersão de poluentes na atmosfera.
+Os dados de sensores permitem analisar a qualidade do ar.
+O modelo de linguagem utiliza atenção causal para prever tokens.
+O treinamento ajusta os parâmetros da rede neural com Adam.
+A temperatura e o vento são variáveis importantes para a qualidade do ar.
+Os embeddings representam informações de tokens em vetores numéricos.
+A entropia cruzada mede erros na previsão do próximo token.
