@@ -1,0 +1,30 @@
+A AERIS é um sistema de inteligência artificial.
+A AERIS utiliza redes neurais para gerar cenários ambientais.
+O modelo generativo produz perfis horários de PM2,5.
+PM2,5 representa partículas finas presentes na atmosfera.
+A concentração de PM2,5 é medida em microgramas por metro cúbico.
+A temperatura é uma variável meteorológica.
+A velocidade do vento é uma variável meteorológica.
+As condições meteorológicas influenciam a dispersão de poluentes.
+A qualidade do ar depende de diversos fatores ambientais.
+A poluição atmosférica pode afetar a saúde humana.
+O monitoramento ambiental utiliza dados de sensores.
+Os sensores registram concentrações de poluentes ao longo do tempo.
+A análise de dados permite identificar padrões ambientais.
+O aprendizado de máquina utiliza dados para ajustar modelos.
+Uma rede neural possui parâmetros que são ajustados durante o treinamento.
+O treinamento utiliza uma função de perda para medir erros.
+O algoritmo Adam atualiza os parâmetros da rede neural.
+A AERIS utiliza um autoencoder variacional condicional.
+O CVAE aprende representações probabilísticas dos dados.
+O decodificador do CVAE gera cenários de concentração.
+Um mesmo clima pode produzir diferentes cenários simulados.
+Os cenários gerados não são previsões meteorológicas validadas.
+Um Transformer utiliza mecanismos de atenção.
+A atenção permite combinar informações de diferentes tokens.
+A atenção causal impede o acesso a tokens futuros.
+Um token é uma unidade utilizada no processamento de linguagem.
+Os embeddings representam tokens por vetores numéricos.
+A função softmax transforma escores em probabilidades.
+A entropia cruzada mede o erro da previsão de tokens.
+O modelo de linguagem aprende a prever o próximo token.
