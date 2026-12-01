@@ -1,0 +1,1870 @@
+{
+    "Transformer_Chat": {
+        "run_id": "cbf8e5d2f1ff4c21a03305c2ba4f4858",
+        "status": "FINISHED",
+        "parametros": {
+            "vocab_size": "38",
+            "num_intencoes": "9",
+            "dimensao": "32",
+            "cabecas": "4",
+            "camadas": "2",
+            "comprimento_maximo": "96",
+            "semente": "42",
+            "batch_size": "9",
+            "max_epocas": "100",
+            "paciencia": "20",
+            "learning_rate": "0.001",
+            "otimizador": "AdamW",
+            "weight_decay": "0.01",
+            "gradient_clip": "1.0",
+            "parametros_treinaveis": "21737",
+            "perguntas_treino": "144",
+            "perguntas_validacao": "9",
+            "perguntas_teste": "9",
+            "dispositivo": "CPU",
+            "hash_sha256_dados": "7d4236db7517448700fd9e32d58758fb1307669b7ebf1861a7bc6cfc708de7c3",
+            "avaliacao_limiar_confianca": "0.7"
+        },
+        "metricas": {
+            "perda_treino": 0.00997022254159674,
+            "acuracia_treino": 1.0,
+            "perda_validacao": 1.631028175354004,
+            "acuracia_validacao": 0.4444444444444444,
+            "melhor_perda_validacao": 0.973953902721405,
+            "melhor_epoca": 23.0,
+            "acuracia_melhor_checkpoint": 0.7777777777777778,
+            "epocas_executadas": 43.0,
+            "teste_total_perguntas": 9.0,
+            "teste_acertos_neurais": 4.0,
+            "teste_acuracia_neural": 0.4444444444444444,
+            "teste_acertos_hibridos": 7.0,
+            "teste_acuracia_hibrida": 0.7777777777777778,
+            "teste_respostas_transformer": 4.0,
+            "teste_respostas_regras": 5.0,
+            "teste_acertos_via_transformer": 2.0,
+            "teste_acertos_via_regras": 5.0
+        },
+        "historico_metricas": {
+            "perda_treino": [
+                {
+                    "epoca_ou_passo": 1,
+                    "valor": 2.2027105689048767
+                },
+                {
+                    "epoca_ou_passo": 2,
+                    "valor": 2.13491453230381
+                },
+                {
+                    "epoca_ou_passo": 3,
+                    "valor": 2.072215996682644
+                },
+                {
+                    "epoca_ou_passo": 4,
+                    "valor": 1.9773070886731148
+                },
+                {
+                    "epoca_ou_passo": 5,
+                    "valor": 1.856283687055111
+                },
+                {
+                    "epoca_ou_passo": 6,
+                    "valor": 1.730111375451088
+                },
+                {
+                    "epoca_ou_passo": 7,
+                    "valor": 1.6623423546552658
+                },
+                {
+                    "epoca_ou_passo": 8,
+                    "valor": 1.6052018329501152
+                },
+                {
+                    "epoca_ou_passo": 9,
+                    "valor": 1.527179665863514
+                },
+                {
+                    "epoca_ou_passo": 10,
+                    "valor": 1.433996059000492
+                },
+                {
+                    "epoca_ou_passo": 11,
+                    "valor": 1.333504844456911
+                },
+                {
+                    "epoca_ou_passo": 12,
+                    "valor": 1.2486950755119324
+                },
+                {
+                    "epoca_ou_passo": 13,
+                    "valor": 1.1799222975969315
+                },
+                {
+                    "epoca_ou_passo": 14,
+                    "valor": 1.0844349339604378
+                },
+                {
+                    "epoca_ou_passo": 15,
+                    "valor": 1.0062676146626472
+                },
+                {
+                    "epoca_ou_passo": 16,
+                    "valor": 0.90777288377285
+                },
+                {
+                    "epoca_ou_passo": 17,
+                    "valor": 0.8206154480576515
+                },
+                {
+                    "epoca_ou_passo": 18,
+                    "valor": 0.7362476624548435
+                },
+                {
+                    "epoca_ou_passo": 19,
+                    "valor": 0.6348874308168888
+                },
+                {
+                    "epoca_ou_passo": 20,
+                    "valor": 0.5676581468433142
+                },
+                {
+                    "epoca_ou_passo": 21,
+                    "valor": 0.4708860833197832
+                },
+                {
+                    "epoca_ou_passo": 22,
+                    "valor": 0.3961955700069666
+                },
+                {
+                    "epoca_ou_passo": 23,
+                    "valor": 0.32399451080709696
+                },
+                {
+                    "epoca_ou_passo": 24,
+                    "valor": 0.2581374775618315
+                },
+                {
+                    "epoca_ou_passo": 25,
+                    "valor": 0.19088453333824873
+                },
+                {
+                    "epoca_ou_passo": 26,
+                    "valor": 0.1414014883339405
+                },
+                {
+                    "epoca_ou_passo": 27,
+                    "valor": 0.10029087262228131
+                },
+                {
+                    "epoca_ou_passo": 28,
+                    "valor": 0.07282244716770947
+                },
+                {
+                    "epoca_ou_passo": 29,
+                    "valor": 0.05316565022803843
+                },
+                {
+                    "epoca_ou_passo": 30,
+                    "valor": 0.041766881477087736
+                },
+                {
+                    "epoca_ou_passo": 31,
+                    "valor": 0.033746311790309846
+                },
+                {
+                    "epoca_ou_passo": 32,
+                    "valor": 0.02865835779812187
+                },
+                {
+                    "epoca_ou_passo": 33,
+                    "valor": 0.024645258206874132
+                },
+                {
+                    "epoca_ou_passo": 34,
+                    "valor": 0.021768384729512036
+                },
+                {
+                    "epoca_ou_passo": 35,
+                    "valor": 0.01952665694989264
+                },
+                {
+                    "epoca_ou_passo": 36,
+                    "valor": 0.01766595320077613
+                },
+                {
+                    "epoca_ou_passo": 37,
+                    "valor": 0.015926562249660492
+                },
+                {
+                    "epoca_ou_passo": 38,
+                    "valor": 0.014567332400474697
+                },
+                {
+                    "epoca_ou_passo": 39,
+                    "valor": 0.013422193238511682
+                },
+                {
+                    "epoca_ou_passo": 40,
+                    "valor": 0.012397017504554242
+                },
+                {
+                    "epoca_ou_passo": 41,
+                    "valor": 0.011476965330075473
+                },
+                {
+                    "epoca_ou_passo": 42,
+                    "valor": 0.010676992358639836
+                },
+                {
+                    "epoca_ou_passo": 43,
+                    "valor": 0.00997022254159674
+                }
+            ],
+            "acuracia_treino": [
+                {
+                    "epoca_ou_passo": 1,
+                    "valor": 0.14583333333333334
+                },
+                {
+                    "epoca_ou_passo": 2,
+                    "valor": 0.1875
+                },
+                {
+                    "epoca_ou_passo": 3,
+                    "valor": 0.2777777777777778
+                },
+                {
+                    "epoca_ou_passo": 4,
+                    "valor": 0.3194444444444444
+                },
+                {
+                    "epoca_ou_passo": 5,
+                    "valor": 0.3402777777777778
+                },
+                {
+                    "epoca_ou_passo": 6,
+                    "valor": 0.2708333333333333
+                },
+                {
+                    "epoca_ou_passo": 7,
+                    "valor": 0.4166666666666667
+                },
+                {
+                    "epoca_ou_passo": 8,
+                    "valor": 0.4305555555555556
+                },
+                {
+                    "epoca_ou_passo": 9,
+                    "valor": 0.4652777777777778
+                },
+                {
+                    "epoca_ou_passo": 10,
+                    "valor": 0.5555555555555556
+                },
+                {
+                    "epoca_ou_passo": 11,
+                    "valor": 0.5902777777777778
+                },
+                {
+                    "epoca_ou_passo": 12,
+                    "valor": 0.6319444444444444
+                },
+                {
+                    "epoca_ou_passo": 13,
+                    "valor": 0.6180555555555556
+                },
+                {
+                    "epoca_ou_passo": 14,
+                    "valor": 0.6944444444444444
+                },
+                {
+                    "epoca_ou_passo": 15,
+                    "valor": 0.7152777777777778
+                },
+                {
+                    "epoca_ou_passo": 16,
+                    "valor": 0.7222222222222222
+                },
+                {
+                    "epoca_ou_passo": 17,
+                    "valor": 0.8125
+                },
+                {
+                    "epoca_ou_passo": 18,
+                    "valor": 0.7916666666666666
+                },
+                {
+                    "epoca_ou_passo": 19,
+                    "valor": 0.8402777777777778
+                },
+                {
+                    "epoca_ou_passo": 20,
+                    "valor": 0.875
+                },
+                {
+                    "epoca_ou_passo": 21,
+                    "valor": 0.9097222222222222
+                },
+                {
+                    "epoca_ou_passo": 22,
+                    "valor": 0.9305555555555556
+                },
+                {
+                    "epoca_ou_passo": 23,
+                    "valor": 0.9722222222222222
+                },
+                {
+                    "epoca_ou_passo": 24,
+                    "valor": 0.9722222222222222
+                },
+                {
+                    "epoca_ou_passo": 25,
+                    "valor": 0.9861111111111112
+                },
+                {
+                    "epoca_ou_passo": 26,
+                    "valor": 0.9930555555555556
+                },
+                {
+                    "epoca_ou_passo": 27,
+                    "valor": 0.9930555555555556
+                },
+                {
+                    "epoca_ou_passo": 28,
+                    "valor": 0.9930555555555556
+                },
+                {
+                    "epoca_ou_passo": 29,
+                    "valor": 1.0
+                },
+                {
+                    "epoca_ou_passo": 30,
+                    "valor": 1.0
+                },
+                {
+                    "epoca_ou_passo": 31,
+                    "valor": 1.0
+                },
+                {
+                    "epoca_ou_passo": 32,
+                    "valor": 1.0
+                },
+                {
+                    "epoca_ou_passo": 33,
+                    "valor": 1.0
+                },
+                {
+                    "epoca_ou_passo": 34,
+                    "valor": 1.0
+                },
+                {
+                    "epoca_ou_passo": 35,
+                    "valor": 1.0
+                },
+                {
+                    "epoca_ou_passo": 36,
+                    "valor": 1.0
+                },
+                {
+                    "epoca_ou_passo": 37,
+                    "valor": 1.0
+                },
+                {
+                    "epoca_ou_passo": 38,
+                    "valor": 1.0
+                },
+                {
+                    "epoca_ou_passo": 39,
+                    "valor": 1.0
+                },
+                {
+                    "epoca_ou_passo": 40,
+                    "valor": 1.0
+                },
+                {
+                    "epoca_ou_passo": 41,
+                    "valor": 1.0
+                },
+                {
+                    "epoca_ou_passo": 42,
+                    "valor": 1.0
+                },
+                {
+                    "epoca_ou_passo": 43,
+                    "valor": 1.0
+                }
+            ],
+            "perda_validacao": [
+                {
+                    "epoca_ou_passo": 1,
+                    "valor": 2.1542391777038574
+                },
+                {
+                    "epoca_ou_passo": 2,
+                    "valor": 2.107203722000122
+                },
+                {
+                    "epoca_ou_passo": 3,
+                    "valor": 2.026801824569702
+                },
+                {
+                    "epoca_ou_passo": 4,
+                    "valor": 1.9053694009780884
+                },
+                {
+                    "epoca_ou_passo": 5,
+                    "valor": 1.7697272300720215
+                },
+                {
+                    "epoca_ou_passo": 6,
+                    "valor": 1.7149622440338135
+                },
+                {
+                    "epoca_ou_passo": 7,
+                    "valor": 1.6214385032653809
+                },
+                {
+                    "epoca_ou_passo": 8,
+                    "valor": 1.5700687170028687
+                },
+                {
+                    "epoca_ou_passo": 9,
+                    "valor": 1.4677138328552246
+                },
+                {
+                    "epoca_ou_passo": 10,
+                    "valor": 1.4243906736373901
+                },
+                {
+                    "epoca_ou_passo": 11,
+                    "valor": 1.3269305229187012
+                },
+                {
+                    "epoca_ou_passo": 12,
+                    "valor": 1.249741554260254
+                },
+                {
+                    "epoca_ou_passo": 13,
+                    "valor": 1.2387826442718506
+                },
+                {
+                    "epoca_ou_passo": 14,
+                    "valor": 1.2784597873687744
+                },
+                {
+                    "epoca_ou_passo": 15,
+                    "valor": 1.1523853540420532
+                },
+                {
+                    "epoca_ou_passo": 16,
+                    "valor": 1.1637507677078247
+                },
+                {
+                    "epoca_ou_passo": 17,
+                    "valor": 1.1789672374725342
+                },
+                {
+                    "epoca_ou_passo": 18,
+                    "valor": 1.146106243133545
+                },
+                {
+                    "epoca_ou_passo": 19,
+                    "valor": 1.209892988204956
+                },
+                {
+                    "epoca_ou_passo": 20,
+                    "valor": 1.1186600923538208
+                },
+                {
+                    "epoca_ou_passo": 21,
+                    "valor": 1.0552847385406494
+                },
+                {
+                    "epoca_ou_passo": 22,
+                    "valor": 1.099552035331726
+                },
+                {
+                    "epoca_ou_passo": 23,
+                    "valor": 0.973953902721405
+                },
+                {
+                    "epoca_ou_passo": 24,
+                    "valor": 1.0686068534851074
+                },
+                {
+                    "epoca_ou_passo": 25,
+                    "valor": 1.0298833847045898
+                },
+                {
+                    "epoca_ou_passo": 26,
+                    "valor": 1.0797847509384155
+                },
+                {
+                    "epoca_ou_passo": 27,
+                    "valor": 1.0817209482192993
+                },
+                {
+                    "epoca_ou_passo": 28,
+                    "valor": 1.1058111190795898
+                },
+                {
+                    "epoca_ou_passo": 29,
+                    "valor": 1.3010705709457397
+                },
+                {
+                    "epoca_ou_passo": 30,
+                    "valor": 1.225995659828186
+                },
+                {
+                    "epoca_ou_passo": 31,
+                    "valor": 1.3617408275604248
+                },
+                {
+                    "epoca_ou_passo": 32,
+                    "valor": 1.3980251550674438
+                },
+                {
+                    "epoca_ou_passo": 33,
+                    "valor": 1.3656538724899292
+                },
+                {
+                    "epoca_ou_passo": 34,
+                    "valor": 1.428407073020935
+                },
+                {
+                    "epoca_ou_passo": 35,
+                    "valor": 1.4427448511123657
+                },
+                {
+                    "epoca_ou_passo": 36,
+                    "valor": 1.4360318183898926
+                },
+                {
+                    "epoca_ou_passo": 37,
+                    "valor": 1.4977794885635376
+                },
+                {
+                    "epoca_ou_passo": 38,
+                    "valor": 1.52903413772583
+                },
+                {
+                    "epoca_ou_passo": 39,
+                    "valor": 1.5476454496383667
+                },
+                {
+                    "epoca_ou_passo": 40,
+                    "valor": 1.5543677806854248
+                },
+                {
+                    "epoca_ou_passo": 41,
+                    "valor": 1.5971943140029907
+                },
+                {
+                    "epoca_ou_passo": 42,
+                    "valor": 1.5676180124282837
+                },
+                {
+                    "epoca_ou_passo": 43,
+                    "valor": 1.631028175354004
+                }
+            ],
+            "acuracia_validacao": [
+                {
+                    "epoca_ou_passo": 1,
+                    "valor": 0.1111111111111111
+                },
+                {
+                    "epoca_ou_passo": 2,
+                    "valor": 0.1111111111111111
+                },
+                {
+                    "epoca_ou_passo": 3,
+                    "valor": 0.1111111111111111
+                },
+                {
+                    "epoca_ou_passo": 4,
+                    "valor": 0.2222222222222222
+                },
+                {
+                    "epoca_ou_passo": 5,
+                    "valor": 0.3333333333333333
+                },
+                {
+                    "epoca_ou_passo": 6,
+                    "valor": 0.1111111111111111
+                },
+                {
+                    "epoca_ou_passo": 7,
+                    "valor": 0.4444444444444444
+                },
+                {
+                    "epoca_ou_passo": 8,
+                    "valor": 0.0
+                },
+                {
+                    "epoca_ou_passo": 9,
+                    "valor": 0.2222222222222222
+                },
+                {
+                    "epoca_ou_passo": 10,
+                    "valor": 0.3333333333333333
+                },
+                {
+                    "epoca_ou_passo": 11,
+                    "valor": 0.2222222222222222
+                },
+                {
+                    "epoca_ou_passo": 12,
+                    "valor": 0.3333333333333333
+                },
+                {
+                    "epoca_ou_passo": 13,
+                    "valor": 0.4444444444444444
+                },
+                {
+                    "epoca_ou_passo": 14,
+                    "valor": 0.3333333333333333
+                },
+                {
+                    "epoca_ou_passo": 15,
+                    "valor": 0.3333333333333333
+                },
+                {
+                    "epoca_ou_passo": 16,
+                    "valor": 0.4444444444444444
+                },
+                {
+                    "epoca_ou_passo": 17,
+                    "valor": 0.3333333333333333
+                },
+                {
+                    "epoca_ou_passo": 18,
+                    "valor": 0.5555555555555556
+                },
+                {
+                    "epoca_ou_passo": 19,
+                    "valor": 0.6666666666666666
+                },
+                {
+                    "epoca_ou_passo": 20,
+                    "valor": 0.6666666666666666
+                },
+                {
+                    "epoca_ou_passo": 21,
+                    "valor": 0.7777777777777778
+                },
+                {
+                    "epoca_ou_passo": 22,
+                    "valor": 0.5555555555555556
+                },
+                {
+                    "epoca_ou_passo": 23,
+                    "valor": 0.7777777777777778
+                },
+                {
+                    "epoca_ou_passo": 24,
+                    "valor": 0.6666666666666666
+                },
+                {
+                    "epoca_ou_passo": 25,
+                    "valor": 0.6666666666666666
+                },
+                {
+                    "epoca_ou_passo": 26,
+                    "valor": 0.5555555555555556
+                },
+                {
+                    "epoca_ou_passo": 27,
+                    "valor": 0.6666666666666666
+                },
+                {
+                    "epoca_ou_passo": 28,
+                    "valor": 0.6666666666666666
+                },
+                {
+                    "epoca_ou_passo": 29,
+                    "valor": 0.4444444444444444
+                },
+                {
+                    "epoca_ou_passo": 30,
+                    "valor": 0.4444444444444444
+                },
+                {
+                    "epoca_ou_passo": 31,
+                    "valor": 0.4444444444444444
+                },
+                {
+                    "epoca_ou_passo": 32,
+                    "valor": 0.4444444444444444
+                },
+                {
+                    "epoca_ou_passo": 33,
+                    "valor": 0.4444444444444444
+                },
+                {
+                    "epoca_ou_passo": 34,
+                    "valor": 0.4444444444444444
+                },
+                {
+                    "epoca_ou_passo": 35,
+                    "valor": 0.4444444444444444
+                },
+                {
+                    "epoca_ou_passo": 36,
+                    "valor": 0.4444444444444444
+                },
+                {
+                    "epoca_ou_passo": 37,
+                    "valor": 0.4444444444444444
+                },
+                {
+                    "epoca_ou_passo": 38,
+                    "valor": 0.4444444444444444
+                },
+                {
+                    "epoca_ou_passo": 39,
+                    "valor": 0.4444444444444444
+                },
+                {
+                    "epoca_ou_passo": 40,
+                    "valor": 0.4444444444444444
+                },
+                {
+                    "epoca_ou_passo": 41,
+                    "valor": 0.4444444444444444
+                },
+                {
+                    "epoca_ou_passo": 42,
+                    "valor": 0.4444444444444444
+                },
+                {
+                    "epoca_ou_passo": 43,
+                    "valor": 0.4444444444444444
+                }
+            ],
+            "melhor_perda_validacao": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 0.973953902721405
+                }
+            ],
+            "melhor_epoca": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 23.0
+                }
+            ],
+            "acuracia_melhor_checkpoint": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 0.7777777777777778
+                }
+            ],
+            "epocas_executadas": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 43.0
+                }
+            ],
+            "teste_total_perguntas": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 9.0
+                }
+            ],
+            "teste_acertos_neurais": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 4.0
+                }
+            ],
+            "teste_acuracia_neural": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 0.4444444444444444
+                }
+            ],
+            "teste_acertos_hibridos": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 7.0
+                }
+            ],
+            "teste_acuracia_hibrida": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 0.7777777777777778
+                }
+            ],
+            "teste_respostas_transformer": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 4.0
+                }
+            ],
+            "teste_respostas_regras": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 5.0
+                }
+            ],
+            "teste_acertos_via_transformer": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 2.0
+                }
+            ],
+            "teste_acertos_via_regras": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 5.0
+                }
+            ]
+        },
+        "tipo_registro": "Treinamento monitorado"
+    },
+    "CVAE_Original": {
+        "run_id": "479b5606033047ff981b63ccf5322361",
+        "status": "FINISHED",
+        "parametros": {
+            "arquitetura": "CVAE",
+            "framework": "NumPy",
+            "otimizador": "Adam manual",
+            "retropropagacao": "Manual",
+            "semente": "42",
+            "dimensao_latente": "4",
+            "dimensao_oculta": "48",
+            "numero_condicoes": "2",
+            "condicoes": "Temperatura e vento",
+            "horas_saida": "24",
+            "beta_kl": "0.02",
+            "epocas": "160",
+            "batch_size": "64",
+            "learning_rate": "0.002",
+            "dias_treino": "878",
+            "dias_validacao": "188",
+            "dias_teste": "189",
+            "cenarios_por_dia": "16",
+            "estacao": "Aotizhongxin",
+            "divisao_dados": "Cronologica",
+            "hash_sha256_dados_atuais": "084ed2bc160031c232f204b368952a1991f0b1f73f74a1621e0e88453c0cfc97",
+            "lambda_temporal": "0.0"
+        },
+        "metricas": {
+            "melhor_epoca": 158.0,
+            "reconstrucao_validacao": 0.1022,
+            "diferencas_horarias_validacao": 0.078,
+            "validacao_media_diaria_mediana_gerado": 45.64,
+            "validacao_media_diaria_mediana_observado": 58.27,
+            "validacao_media_diaria_mediana_referencia": 64.38,
+            "validacao_media_diaria_mediana_distancia_aprox": 12.630000000000003,
+            "validacao_media_diaria_p90_gerado": 129.68,
+            "validacao_media_diaria_p90_observado": 163.81,
+            "validacao_media_diaria_p90_referencia": 161.75,
+            "validacao_media_diaria_p90_distancia_aprox": 34.129999999999995,
+            "validacao_pico_diario_mediana_gerado": 79.93,
+            "validacao_pico_diario_mediana_observado": 113.0,
+            "validacao_pico_diario_mediana_referencia": 129.0,
+            "validacao_pico_diario_mediana_distancia_aprox": 33.06999999999999,
+            "validacao_pico_diario_p90_gerado": 217.63,
+            "validacao_pico_diario_p90_observado": 306.2,
+            "validacao_pico_diario_p90_referencia": 266.0,
+            "validacao_pico_diario_p90_distancia_aprox": 88.57,
+            "validacao_variacao_horaria_mediana_gerado": 3.59,
+            "validacao_variacao_horaria_mediana_observado": 8.76,
+            "validacao_variacao_horaria_mediana_referencia": 9.48,
+            "validacao_variacao_horaria_mediana_distancia_aprox": 5.17,
+            "validacao_variacao_horaria_p90_gerado": 10.25,
+            "validacao_variacao_horaria_p90_observado": 19.11,
+            "validacao_variacao_horaria_p90_referencia": 18.0,
+            "validacao_variacao_horaria_p90_distancia_aprox": 8.86,
+            "teste_media_diaria_mediana_gerado": 58.74,
+            "teste_media_diaria_mediana_observado": 58.67,
+            "teste_media_diaria_mediana_referencia": 64.38,
+            "teste_media_diaria_mediana_distancia_aprox": 0.07000000000000028,
+            "teste_media_diaria_p90_gerado": 158.84,
+            "teste_media_diaria_p90_observado": 207.74,
+            "teste_media_diaria_p90_referencia": 162.77,
+            "teste_media_diaria_p90_distancia_aprox": 48.900000000000006,
+            "teste_pico_diario_mediana_gerado": 105.57,
+            "teste_pico_diario_mediana_observado": 126.0,
+            "teste_pico_diario_mediana_referencia": 129.0,
+            "teste_pico_diario_mediana_distancia_aprox": 20.430000000000007,
+            "teste_pico_diario_p90_gerado": 255.88,
+            "teste_pico_diario_p90_observado": 334.4,
+            "teste_pico_diario_p90_referencia": 268.0,
+            "teste_pico_diario_p90_distancia_aprox": 78.51999999999998,
+            "teste_variacao_horaria_mediana_gerado": 4.6,
+            "teste_variacao_horaria_mediana_observado": 9.09,
+            "teste_variacao_horaria_mediana_referencia": 9.48,
+            "teste_variacao_horaria_mediana_distancia_aprox": 4.49,
+            "teste_variacao_horaria_p90_gerado": 11.84,
+            "teste_variacao_horaria_p90_observado": 21.94,
+            "teste_variacao_horaria_p90_referencia": 18.0,
+            "teste_variacao_horaria_p90_distancia_aprox": 10.100000000000001,
+            "nb02_perda_validacao": 0.1861,
+            "nb02_perda_treino": 0.1789,
+            "nb02_kl_validacao": 4.1929
+        },
+        "historico_metricas": {
+            "melhor_epoca": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 158.0
+                }
+            ],
+            "reconstrucao_validacao": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 0.1022
+                }
+            ],
+            "diferencas_horarias_validacao": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 0.078
+                }
+            ],
+            "validacao_media_diaria_mediana_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 45.64
+                }
+            ],
+            "validacao_media_diaria_mediana_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 58.27
+                }
+            ],
+            "validacao_media_diaria_mediana_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 64.38
+                }
+            ],
+            "validacao_media_diaria_mediana_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 12.630000000000003
+                }
+            ],
+            "validacao_media_diaria_p90_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 129.68
+                }
+            ],
+            "validacao_media_diaria_p90_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 163.81
+                }
+            ],
+            "validacao_media_diaria_p90_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 161.75
+                }
+            ],
+            "validacao_media_diaria_p90_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 34.129999999999995
+                }
+            ],
+            "validacao_pico_diario_mediana_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 79.93
+                }
+            ],
+            "validacao_pico_diario_mediana_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 113.0
+                }
+            ],
+            "validacao_pico_diario_mediana_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 129.0
+                }
+            ],
+            "validacao_pico_diario_mediana_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 33.06999999999999
+                }
+            ],
+            "validacao_pico_diario_p90_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 217.63
+                }
+            ],
+            "validacao_pico_diario_p90_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 306.2
+                }
+            ],
+            "validacao_pico_diario_p90_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 266.0
+                }
+            ],
+            "validacao_pico_diario_p90_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 88.57
+                }
+            ],
+            "validacao_variacao_horaria_mediana_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 3.59
+                }
+            ],
+            "validacao_variacao_horaria_mediana_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 8.76
+                }
+            ],
+            "validacao_variacao_horaria_mediana_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 9.48
+                }
+            ],
+            "validacao_variacao_horaria_mediana_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 5.17
+                }
+            ],
+            "validacao_variacao_horaria_p90_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 10.25
+                }
+            ],
+            "validacao_variacao_horaria_p90_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 19.11
+                }
+            ],
+            "validacao_variacao_horaria_p90_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 18.0
+                }
+            ],
+            "validacao_variacao_horaria_p90_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 8.86
+                }
+            ],
+            "teste_media_diaria_mediana_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 58.74
+                }
+            ],
+            "teste_media_diaria_mediana_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 58.67
+                }
+            ],
+            "teste_media_diaria_mediana_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 64.38
+                }
+            ],
+            "teste_media_diaria_mediana_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 0.07000000000000028
+                }
+            ],
+            "teste_media_diaria_p90_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 158.84
+                }
+            ],
+            "teste_media_diaria_p90_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 207.74
+                }
+            ],
+            "teste_media_diaria_p90_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 162.77
+                }
+            ],
+            "teste_media_diaria_p90_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 48.900000000000006
+                }
+            ],
+            "teste_pico_diario_mediana_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 105.57
+                }
+            ],
+            "teste_pico_diario_mediana_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 126.0
+                }
+            ],
+            "teste_pico_diario_mediana_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 129.0
+                }
+            ],
+            "teste_pico_diario_mediana_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 20.430000000000007
+                }
+            ],
+            "teste_pico_diario_p90_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 255.88
+                }
+            ],
+            "teste_pico_diario_p90_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 334.4
+                }
+            ],
+            "teste_pico_diario_p90_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 268.0
+                }
+            ],
+            "teste_pico_diario_p90_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 78.51999999999998
+                }
+            ],
+            "teste_variacao_horaria_mediana_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 4.6
+                }
+            ],
+            "teste_variacao_horaria_mediana_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 9.09
+                }
+            ],
+            "teste_variacao_horaria_mediana_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 9.48
+                }
+            ],
+            "teste_variacao_horaria_mediana_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 4.49
+                }
+            ],
+            "teste_variacao_horaria_p90_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 11.84
+                }
+            ],
+            "teste_variacao_horaria_p90_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 21.94
+                }
+            ],
+            "teste_variacao_horaria_p90_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 18.0
+                }
+            ],
+            "teste_variacao_horaria_p90_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 10.100000000000001
+                }
+            ],
+            "nb02_perda_validacao": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 0.1861
+                }
+            ],
+            "nb02_perda_treino": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 0.1789
+                }
+            ],
+            "nb02_kl_validacao": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 4.1929
+                }
+            ]
+        },
+        "tipo_registro": "Registro retrospectivo"
+    },
+    "CVAE_Temporal": {
+        "run_id": "dcaa65dbcd344ddfb9322607b60c4f7b",
+        "status": "FINISHED",
+        "parametros": {
+            "arquitetura": "CVAE",
+            "framework": "NumPy",
+            "otimizador": "Adam manual",
+            "retropropagacao": "Manual",
+            "semente": "42",
+            "dimensao_latente": "4",
+            "dimensao_oculta": "48",
+            "numero_condicoes": "2",
+            "condicoes": "Temperatura e vento",
+            "horas_saida": "24",
+            "beta_kl": "0.02",
+            "epocas": "160",
+            "batch_size": "64",
+            "learning_rate": "0.002",
+            "dias_treino": "878",
+            "dias_validacao": "188",
+            "dias_teste": "189",
+            "cenarios_por_dia": "16",
+            "estacao": "Aotizhongxin",
+            "divisao_dados": "Cronologica",
+            "hash_sha256_dados_atuais": "084ed2bc160031c232f204b368952a1991f0b1f73f74a1621e0e88453c0cfc97",
+            "lambda_temporal": "3.0",
+            "hash_sha256_modelo_atual": "e07613ef50d6a35397eccb173f001bb877bee8d7d6095a328d25b6ce92d2af55",
+            "espacial_estacao": "Changping",
+            "espacial_inicio": "2016-07-24",
+            "espacial_fim": "2017-02-28",
+            "espacial_semente": "42",
+            "espacial_amostras_por_dia": "16"
+        },
+        "metricas": {
+            "melhor_epoca": 125.0,
+            "reconstrucao_validacao": 0.0997,
+            "diferencas_horarias_validacao": 0.0765,
+            "validacao_media_diaria_mediana_gerado": 46.64,
+            "validacao_media_diaria_mediana_observado": 58.27,
+            "validacao_media_diaria_mediana_referencia": 64.38,
+            "validacao_media_diaria_mediana_distancia_aprox": 11.630000000000003,
+            "validacao_media_diaria_p90_gerado": 136.78,
+            "validacao_media_diaria_p90_observado": 163.81,
+            "validacao_media_diaria_p90_referencia": 161.75,
+            "validacao_media_diaria_p90_distancia_aprox": 27.03,
+            "validacao_pico_diario_mediana_gerado": 84.86,
+            "validacao_pico_diario_mediana_observado": 113.0,
+            "validacao_pico_diario_mediana_referencia": 129.0,
+            "validacao_pico_diario_mediana_distancia_aprox": 28.14,
+            "validacao_pico_diario_p90_gerado": 255.1,
+            "validacao_pico_diario_p90_observado": 306.2,
+            "validacao_pico_diario_p90_referencia": 266.0,
+            "validacao_pico_diario_p90_distancia_aprox": 51.099999999999994,
+            "validacao_variacao_horaria_mediana_gerado": 3.84,
+            "validacao_variacao_horaria_mediana_observado": 8.76,
+            "validacao_variacao_horaria_mediana_referencia": 9.48,
+            "validacao_variacao_horaria_mediana_distancia_aprox": 4.92,
+            "validacao_variacao_horaria_p90_gerado": 12.24,
+            "validacao_variacao_horaria_p90_observado": 19.11,
+            "validacao_variacao_horaria_p90_referencia": 18.0,
+            "validacao_variacao_horaria_p90_distancia_aprox": 6.869999999999999,
+            "teste_media_diaria_mediana_gerado": 60.53,
+            "teste_media_diaria_mediana_observado": 58.67,
+            "teste_media_diaria_mediana_referencia": 64.38,
+            "teste_media_diaria_mediana_distancia_aprox": 1.8599999999999994,
+            "teste_media_diaria_p90_gerado": 168.65,
+            "teste_media_diaria_p90_observado": 207.74,
+            "teste_media_diaria_p90_referencia": 162.77,
+            "teste_media_diaria_p90_distancia_aprox": 39.09,
+            "teste_pico_diario_mediana_gerado": 112.33,
+            "teste_pico_diario_mediana_observado": 126.0,
+            "teste_pico_diario_mediana_referencia": 129.0,
+            "teste_pico_diario_mediana_distancia_aprox": 13.670000000000002,
+            "teste_pico_diario_p90_gerado": 299.36,
+            "teste_pico_diario_p90_observado": 334.4,
+            "teste_pico_diario_p90_referencia": 268.0,
+            "teste_pico_diario_p90_distancia_aprox": 35.039999999999964,
+            "teste_variacao_horaria_mediana_gerado": 4.96,
+            "teste_variacao_horaria_mediana_observado": 9.09,
+            "teste_variacao_horaria_mediana_referencia": 9.48,
+            "teste_variacao_horaria_mediana_distancia_aprox": 4.13,
+            "teste_variacao_horaria_p90_gerado": 14.16,
+            "teste_variacao_horaria_p90_observado": 21.94,
+            "teste_variacao_horaria_p90_referencia": 18.0,
+            "teste_variacao_horaria_p90_distancia_aprox": 7.780000000000001,
+            "espacial_dias_avaliados": 191.0,
+            "espacial_cenarios_gerados": 3056.0,
+            "espacial_indicadores_superiores_baseline": 3.0,
+            "espacial_dias_fora_faixa": 0.0,
+            "espacial_media_diaria_mediana_observado": 48.666666666666664,
+            "espacial_media_diaria_mediana_cvae": 58.15582906076451,
+            "espacial_media_diaria_mediana_baseline": 64.16666666666667,
+            "espacial_media_diaria_mediana_distancia_cvae": 9.489162394097846,
+            "espacial_media_diaria_mediana_distancia_baseline": 15.500000000000007,
+            "espacial_media_diaria_p90_observado": 170.0,
+            "espacial_media_diaria_p90_cvae": 162.68772631644492,
+            "espacial_media_diaria_p90_baseline": 156.75,
+            "espacial_media_diaria_p90_distancia_cvae": 7.312273683555077,
+            "espacial_media_diaria_p90_distancia_baseline": 13.25,
+            "espacial_pico_diario_mediana_observado": 95.0,
+            "espacial_pico_diario_mediana_cvae": 106.42946073006704,
+            "espacial_pico_diario_mediana_baseline": 129.0,
+            "espacial_pico_diario_mediana_distancia_cvae": 11.429460730067035,
+            "espacial_pico_diario_mediana_distancia_baseline": 34.0,
+            "espacial_pico_diario_p90_observado": 269.0,
+            "espacial_pico_diario_p90_cvae": 280.0392396086171,
+            "espacial_pico_diario_p90_baseline": 268.5,
+            "espacial_pico_diario_p90_distancia_cvae": 11.039239608617095,
+            "espacial_pico_diario_p90_distancia_baseline": 0.5,
+            "espacial_variacao_horaria_mediana_observado": 7.782608695652174,
+            "espacial_variacao_horaria_mediana_cvae": 4.7087051842124295,
+            "espacial_variacao_horaria_mediana_baseline": 9.521739130434783,
+            "espacial_variacao_horaria_mediana_distancia_cvae": 3.0739035114397444,
+            "espacial_variacao_horaria_mediana_distancia_baseline": 1.7391304347826093,
+            "espacial_variacao_horaria_p90_observado": 19.782608695652176,
+            "espacial_variacao_horaria_p90_cvae": 13.49045569114985,
+            "espacial_variacao_horaria_p90_baseline": 17.347826086956523,
+            "espacial_variacao_horaria_p90_distancia_cvae": 6.292153004502326,
+            "espacial_variacao_horaria_p90_distancia_baseline": 2.4347826086956523
+        },
+        "historico_metricas": {
+            "melhor_epoca": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 125.0
+                }
+            ],
+            "reconstrucao_validacao": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 0.0997
+                }
+            ],
+            "diferencas_horarias_validacao": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 0.0765
+                }
+            ],
+            "validacao_media_diaria_mediana_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 46.64
+                }
+            ],
+            "validacao_media_diaria_mediana_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 58.27
+                }
+            ],
+            "validacao_media_diaria_mediana_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 64.38
+                }
+            ],
+            "validacao_media_diaria_mediana_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 11.630000000000003
+                }
+            ],
+            "validacao_media_diaria_p90_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 136.78
+                }
+            ],
+            "validacao_media_diaria_p90_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 163.81
+                }
+            ],
+            "validacao_media_diaria_p90_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 161.75
+                }
+            ],
+            "validacao_media_diaria_p90_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 27.03
+                }
+            ],
+            "validacao_pico_diario_mediana_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 84.86
+                }
+            ],
+            "validacao_pico_diario_mediana_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 113.0
+                }
+            ],
+            "validacao_pico_diario_mediana_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 129.0
+                }
+            ],
+            "validacao_pico_diario_mediana_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 28.14
+                }
+            ],
+            "validacao_pico_diario_p90_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 255.1
+                }
+            ],
+            "validacao_pico_diario_p90_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 306.2
+                }
+            ],
+            "validacao_pico_diario_p90_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 266.0
+                }
+            ],
+            "validacao_pico_diario_p90_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 51.099999999999994
+                }
+            ],
+            "validacao_variacao_horaria_mediana_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 3.84
+                }
+            ],
+            "validacao_variacao_horaria_mediana_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 8.76
+                }
+            ],
+            "validacao_variacao_horaria_mediana_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 9.48
+                }
+            ],
+            "validacao_variacao_horaria_mediana_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 4.92
+                }
+            ],
+            "validacao_variacao_horaria_p90_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 12.24
+                }
+            ],
+            "validacao_variacao_horaria_p90_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 19.11
+                }
+            ],
+            "validacao_variacao_horaria_p90_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 18.0
+                }
+            ],
+            "validacao_variacao_horaria_p90_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 6.869999999999999
+                }
+            ],
+            "teste_media_diaria_mediana_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 60.53
+                }
+            ],
+            "teste_media_diaria_mediana_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 58.67
+                }
+            ],
+            "teste_media_diaria_mediana_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 64.38
+                }
+            ],
+            "teste_media_diaria_mediana_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 1.8599999999999994
+                }
+            ],
+            "teste_media_diaria_p90_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 168.65
+                }
+            ],
+            "teste_media_diaria_p90_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 207.74
+                }
+            ],
+            "teste_media_diaria_p90_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 162.77
+                }
+            ],
+            "teste_media_diaria_p90_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 39.09
+                }
+            ],
+            "teste_pico_diario_mediana_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 112.33
+                }
+            ],
+            "teste_pico_diario_mediana_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 126.0
+                }
+            ],
+            "teste_pico_diario_mediana_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 129.0
+                }
+            ],
+            "teste_pico_diario_mediana_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 13.670000000000002
+                }
+            ],
+            "teste_pico_diario_p90_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 299.36
+                }
+            ],
+            "teste_pico_diario_p90_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 334.4
+                }
+            ],
+            "teste_pico_diario_p90_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 268.0
+                }
+            ],
+            "teste_pico_diario_p90_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 35.039999999999964
+                }
+            ],
+            "teste_variacao_horaria_mediana_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 4.96
+                }
+            ],
+            "teste_variacao_horaria_mediana_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 9.09
+                }
+            ],
+            "teste_variacao_horaria_mediana_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 9.48
+                }
+            ],
+            "teste_variacao_horaria_mediana_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 4.13
+                }
+            ],
+            "teste_variacao_horaria_p90_gerado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 14.16
+                }
+            ],
+            "teste_variacao_horaria_p90_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 21.94
+                }
+            ],
+            "teste_variacao_horaria_p90_referencia": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 18.0
+                }
+            ],
+            "teste_variacao_horaria_p90_distancia_aprox": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 7.780000000000001
+                }
+            ],
+            "espacial_dias_avaliados": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 191.0
+                }
+            ],
+            "espacial_cenarios_gerados": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 3056.0
+                }
+            ],
+            "espacial_indicadores_superiores_baseline": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 3.0
+                }
+            ],
+            "espacial_dias_fora_faixa": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 0.0
+                }
+            ],
+            "espacial_media_diaria_mediana_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 48.666666666666664
+                }
+            ],
+            "espacial_media_diaria_mediana_cvae": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 58.15582906076451
+                }
+            ],
+            "espacial_media_diaria_mediana_baseline": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 64.16666666666667
+                }
+            ],
+            "espacial_media_diaria_mediana_distancia_cvae": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 9.489162394097846
+                }
+            ],
+            "espacial_media_diaria_mediana_distancia_baseline": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 15.500000000000007
+                }
+            ],
+            "espacial_media_diaria_p90_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 170.0
+                }
+            ],
+            "espacial_media_diaria_p90_cvae": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 162.68772631644492
+                }
+            ],
+            "espacial_media_diaria_p90_baseline": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 156.75
+                }
+            ],
+            "espacial_media_diaria_p90_distancia_cvae": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 7.312273683555077
+                }
+            ],
+            "espacial_media_diaria_p90_distancia_baseline": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 13.25
+                }
+            ],
+            "espacial_pico_diario_mediana_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 95.0
+                }
+            ],
+            "espacial_pico_diario_mediana_cvae": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 106.42946073006704
+                }
+            ],
+            "espacial_pico_diario_mediana_baseline": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 129.0
+                }
+            ],
+            "espacial_pico_diario_mediana_distancia_cvae": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 11.429460730067035
+                }
+            ],
+            "espacial_pico_diario_mediana_distancia_baseline": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 34.0
+                }
+            ],
+            "espacial_pico_diario_p90_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 269.0
+                }
+            ],
+            "espacial_pico_diario_p90_cvae": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 280.0392396086171
+                }
+            ],
+            "espacial_pico_diario_p90_baseline": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 268.5
+                }
+            ],
+            "espacial_pico_diario_p90_distancia_cvae": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 11.039239608617095
+                }
+            ],
+            "espacial_pico_diario_p90_distancia_baseline": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 0.5
+                }
+            ],
+            "espacial_variacao_horaria_mediana_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 7.782608695652174
+                }
+            ],
+            "espacial_variacao_horaria_mediana_cvae": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 4.7087051842124295
+                }
+            ],
+            "espacial_variacao_horaria_mediana_baseline": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 9.521739130434783
+                }
+            ],
+            "espacial_variacao_horaria_mediana_distancia_cvae": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 3.0739035114397444
+                }
+            ],
+            "espacial_variacao_horaria_mediana_distancia_baseline": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 1.7391304347826093
+                }
+            ],
+            "espacial_variacao_horaria_p90_observado": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 19.782608695652176
+                }
+            ],
+            "espacial_variacao_horaria_p90_cvae": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 13.49045569114985
+                }
+            ],
+            "espacial_variacao_horaria_p90_baseline": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 17.347826086956523
+                }
+            ],
+            "espacial_variacao_horaria_p90_distancia_cvae": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 6.292153004502326
+                }
+            ],
+            "espacial_variacao_horaria_p90_distancia_baseline": [
+                {
+                    "epoca_ou_passo": 0,
+                    "valor": 2.4347826086956523
+                }
+            ]
+        },
+        "tipo_registro": "Registro retrospectivo"
+    }
+}
