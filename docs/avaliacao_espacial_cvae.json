@@ -1,0 +1,58 @@
+{
+    "estacao_treinamento": "Aotizhongxin",
+    "estacao_avaliacao": "Changping",
+    "inicio_teste": "2016-07-24",
+    "fim_teste": "2017-02-28",
+    "dias_avaliados": 191,
+    "cenarios_gerados": 3056,
+    "amostras_por_dia": 16,
+    "semente": 42,
+    "lambda_temporal": 3.0,
+    "sha256_modelo": "e07613ef50d6a35397eccb173f001bb877bee8d7d6095a328d25b6ce92d2af55",
+    "dias_fora_faixa_meteorologica": 0,
+    "indicadores_superiores_baseline": 3,
+    "indicadores": {
+        "media_diaria_mediana": {
+            "observado": 48.666666666666664,
+            "cvae": 58.15582906076451,
+            "baseline": 64.16666666666667,
+            "distancia_cvae": 9.489162394097846,
+            "distancia_baseline": 15.500000000000007
+        },
+        "media_diaria_p90": {
+            "observado": 170.0,
+            "cvae": 162.68772631644492,
+            "baseline": 156.75,
+            "distancia_cvae": 7.312273683555077,
+            "distancia_baseline": 13.25
+        },
+        "pico_diario_mediana": {
+            "observado": 95.0,
+            "cvae": 106.42946073006704,
+            "baseline": 129.0,
+            "distancia_cvae": 11.429460730067035,
+            "distancia_baseline": 34.0
+        },
+        "pico_diario_p90": {
+            "observado": 269.0,
+            "cvae": 280.0392396086171,
+            "baseline": 268.5,
+            "distancia_cvae": 11.039239608617095,
+            "distancia_baseline": 0.5
+        },
+        "variacao_horaria_mediana": {
+            "observado": 7.782608695652174,
+            "cvae": 4.7087051842124295,
+            "baseline": 9.521739130434783,
+            "distancia_cvae": 3.0739035114397444,
+            "distancia_baseline": 1.7391304347826093
+        },
+        "variacao_horaria_p90": {
+            "observado": 19.782608695652176,
+            "cvae": 13.49045569114985,
+            "baseline": 17.347826086956523,
+            "distancia_cvae": 6.292153004502326,
+            "distancia_baseline": 2.4347826086956523
+        }
+    }
+}

@@ -1,0 +1,131 @@
+
+{
+  "intencoes": [
+    {
+      "nome": "saudacao",
+      "perguntas": [
+        "Oi",
+        "Olá",
+        "Bom dia",
+        "Boa tarde",
+        "Boa noite",
+        "Oi AERIS",
+        "Olá AERIS",
+        "Tudo bem?"
+      ],
+      "resposta": "Olá! Sou a AERIS. Posso conversar sobre PM2,5, temperatura, vento e os cenários de qualidade do ar."
+    },
+    {
+      "nome": "pm25",
+      "perguntas": [
+        "O que é PM2,5?",
+        "Explique o PM2,5",
+        "O que significa PM2,5?",
+        "O que são partículas finas?",
+        "O que é material particulado?",
+        "PM2,5 é poluição?",
+        "Me explique sobre partículas no ar",
+        "O que representa o PM2,5?"
+      ],
+      "resposta": "PM2,5 é o material particulado formado por partículas com diâmetro aerodinâmico de até 2,5 micrômetros. Essas partículas podem permanecer suspensas no ar e afetar a saúde."
+    },
+    {
+      "nome": "vento",
+      "perguntas": [
+        "Como o vento afeta a poluição?",
+        "O vento influencia o PM2,5?",
+        "O que acontece quando o vento aumenta?",
+        "O vento ajuda a dispersar poluentes?",
+        "Qual é a relação entre vento e qualidade do ar?",
+        "A velocidade do vento importa?",
+        "Por que a AERIS utiliza o vento?",
+        "O vento pode transportar partículas?"
+      ],
+      "resposta": "O vento influencia o transporte e a dispersão dos poluentes. Dependendo das condições atmosféricas e das fontes de emissão, ele pode aumentar ou diminuir a concentração local de PM2,5."
+    },
+    {
+      "nome": "temperatura",
+      "perguntas": [
+        "A temperatura influencia a poluição?",
+        "Como a temperatura afeta o PM2,5?",
+        "Por que a AERIS utiliza temperatura?",
+        "O calor aumenta a poluição?",
+        "O frio influencia a qualidade do ar?",
+        "Qual é a relação entre temperatura e poluentes?",
+        "A temperatura muda a concentração de partículas?",
+        "Por que informar a temperatura?"
+      ],
+      "resposta": "A temperatura está relacionada a processos atmosféricos que influenciam a qualidade do ar. Entretanto, ela não determina sozinha a concentração de PM2,5."
+    },
+    {
+      "nome": "simulacao",
+      "perguntas": [
+        "Como faço uma simulação?",
+        "Quero simular a qualidade do ar",
+        "Como gerar um cenário?",
+        "A AERIS pode criar uma simulação?",
+        "Quero gerar uma curva de PM2,5",
+        "Como utilizar o simulador?",
+        "O que preciso informar para simular?",
+        "Como criar um novo cenário?"
+      ],
+      "resposta": "Para gerar cenários, informe a temperatura média e a velocidade média do vento no simulador. O CVAE da AERIS produzirá curvas de PM2,5 para 24 horas."
+    },
+    {
+      "nome": "comparacao",
+      "perguntas": [
+        "Posso comparar dois cenários?",
+        "Como comparar as simulações?",
+        "Quero comparar os resultados",
+        "Qual é a diferença entre os cenários?",
+        "Como comparar duas curvas?",
+        "A AERIS compara simulações?",
+        "Quero analisar cenários diferentes",
+        "Como saber qual cenário tem mais poluição?"
+      ],
+      "resposta": "Podemos comparar as curvas simuladas e seus picos de PM2,5. Para comparar valores específicos, precisamos utilizar os resultados efetivamente gerados pelo simulador."
+    },
+    {
+      "nome": "picos",
+      "perguntas": [
+        "O que é um pico de poluição?",
+        "O que significa o pico no gráfico?",
+        "Como identificar o maior valor?",
+        "O que representa o pico de PM2,5?",
+        "Qual é o horário do pico?",
+        "O que são os picos dos cenários?",
+        "Como interpretar o pico de concentração?",
+        "Por que aparecem picos no gráfico?"
+      ],
+      "resposta": "Um pico representa um valor máximo de concentração em determinado período. Na AERIS, podemos identificar o maior valor de PM2,5 de cada curva e o horário correspondente."
+    },
+    {
+      "nome": "limitacoes",
+      "perguntas": [
+        "A AERIS prevê o futuro?",
+        "Os resultados são reais?",
+        "A simulação é uma previsão exata?",
+        "Posso confiar totalmente nos resultados?",
+        "Quais são as limitações da AERIS?",
+        "A AERIS mede a poluição?",
+        "Os dados são medições em tempo real?",
+        "A AERIS garante que esses valores vão acontecer?"
+      ],
+      "resposta": "A AERIS gera cenários simulados com base em padrões aprendidos de dados históricos. As curvas não são medições em tempo real nem previsões exatas do futuro."
+    },
+    {
+      "nome": "despedida",
+      "perguntas": [
+        "Tchau",
+        "Até mais",
+        "Obrigado",
+        "Obrigada",
+        "Valeu",
+        "Até logo",
+        "Muito obrigada",
+        "Encerrar conversa"
+      ],
+      "resposta": "Até mais! Quando quiser explorar novos cenários de qualidade do ar, estarei por aqui."
+    }
+  ]
+}

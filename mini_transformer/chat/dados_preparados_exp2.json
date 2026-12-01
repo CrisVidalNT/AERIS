@@ -1,0 +1,708 @@
+{
+  "semente": 42,
+  "vocabulario": [
+    "<PAD>",
+    "<UNK>",
+    " ",
+    ",",
+    "2",
+    "5",
+    "?",
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j",
+    "l",
+    "m",
+    "n",
+    "o",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "u",
+    "v",
+    "x",
+    "z",
+    "á",
+    "ã",
+    "ç",
+    "é",
+    "ê",
+    "í",
+    "ó",
+    "õ"
+  ],
+  "rotulos": [
+    "saudacao",
+    "pm25",
+    "vento",
+    "temperatura",
+    "simulacao",
+    "comparacao",
+    "picos",
+    "limitacoes",
+    "despedida"
+  ],
+  "treino": [
+    {
+      "texto": "Boa tarde",
+      "intencao": "saudacao"
+    },
+    {
+      "texto": "Boa noite",
+      "intencao": "saudacao"
+    },
+    {
+      "texto": "Olá AERIS",
+      "intencao": "saudacao"
+    },
+    {
+      "texto": "Tudo bem?",
+      "intencao": "saudacao"
+    },
+    {
+      "texto": "Bom dia",
+      "intencao": "saudacao"
+    },
+    {
+      "texto": "Oi AERIS",
+      "intencao": "saudacao"
+    },
+    {
+      "texto": "O que são partículas finas?",
+      "intencao": "pm25"
+    },
+    {
+      "texto": "O que representa o PM2,5?",
+      "intencao": "pm25"
+    },
+    {
+      "texto": "O que significa PM2,5?",
+      "intencao": "pm25"
+    },
+    {
+      "texto": "O que é PM2,5?",
+      "intencao": "pm25"
+    },
+    {
+      "texto": "O que é material particulado?",
+      "intencao": "pm25"
+    },
+    {
+      "texto": "Me explique sobre partículas no ar",
+      "intencao": "pm25"
+    },
+    {
+      "texto": "O vento ajuda a dispersar poluentes?",
+      "intencao": "vento"
+    },
+    {
+      "texto": "A velocidade do vento importa?",
+      "intencao": "vento"
+    },
+    {
+      "texto": "O que acontece quando o vento aumenta?",
+      "intencao": "vento"
+    },
+    {
+      "texto": "Qual é a relação entre vento e qualidade do ar?",
+      "intencao": "vento"
+    },
+    {
+      "texto": "O vento influencia o PM2,5?",
+      "intencao": "vento"
+    },
+    {
+      "texto": "Por que a AERIS utiliza o vento?",
+      "intencao": "vento"
+    },
+    {
+      "texto": "Por que a AERIS utiliza temperatura?",
+      "intencao": "temperatura"
+    },
+    {
+      "texto": "Como a temperatura afeta o PM2,5?",
+      "intencao": "temperatura"
+    },
+    {
+      "texto": "A temperatura influencia a poluição?",
+      "intencao": "temperatura"
+    },
+    {
+      "texto": "Por que informar a temperatura?",
+      "intencao": "temperatura"
+    },
+    {
+      "texto": "O frio influencia a qualidade do ar?",
+      "intencao": "temperatura"
+    },
+    {
+      "texto": "A temperatura muda a concentração de partículas?",
+      "intencao": "temperatura"
+    },
+    {
+      "texto": "Como utilizar o simulador?",
+      "intencao": "simulacao"
+    },
+    {
+      "texto": "Como gerar um cenário?",
+      "intencao": "simulacao"
+    },
+    {
+      "texto": "Como criar um novo cenário?",
+      "intencao": "simulacao"
+    },
+    {
+      "texto": "A AERIS pode criar uma simulação?",
+      "intencao": "simulacao"
+    },
+    {
+      "texto": "Quero simular a qualidade do ar",
+      "intencao": "simulacao"
+    },
+    {
+      "texto": "Como faço uma simulação?",
+      "intencao": "simulacao"
+    },
+    {
+      "texto": "A AERIS compara simulações?",
+      "intencao": "comparacao"
+    },
+    {
+      "texto": "Qual é a diferença entre os cenários?",
+      "intencao": "comparacao"
+    },
+    {
+      "texto": "Quero analisar cenários diferentes",
+      "intencao": "comparacao"
+    },
+    {
+      "texto": "Como comparar duas curvas?",
+      "intencao": "comparacao"
+    },
+    {
+      "texto": "Posso comparar dois cenários?",
+      "intencao": "comparacao"
+    },
+    {
+      "texto": "Como saber qual cenário tem mais poluição?",
+      "intencao": "comparacao"
+    },
+    {
+      "texto": "O que representa o pico de PM2,5?",
+      "intencao": "picos"
+    },
+    {
+      "texto": "O que significa o pico no gráfico?",
+      "intencao": "picos"
+    },
+    {
+      "texto": "O que é um pico de poluição?",
+      "intencao": "picos"
+    },
+    {
+      "texto": "Por que aparecem picos no gráfico?",
+      "intencao": "picos"
+    },
+    {
+      "texto": "Qual é o horário do pico?",
+      "intencao": "picos"
+    },
+    {
+      "texto": "Como identificar o maior valor?",
+      "intencao": "picos"
+    },
+    {
+      "texto": "A AERIS mede a poluição?",
+      "intencao": "limitacoes"
+    },
+    {
+      "texto": "A AERIS garante que esses valores vão acontecer?",
+      "intencao": "limitacoes"
+    },
+    {
+      "texto": "Os dados são medições em tempo real?",
+      "intencao": "limitacoes"
+    },
+    {
+      "texto": "A simulação é uma previsão exata?",
+      "intencao": "limitacoes"
+    },
+    {
+      "texto": "Quais são as limitações da AERIS?",
+      "intencao": "limitacoes"
+    },
+    {
+      "texto": "A AERIS prevê o futuro?",
+      "intencao": "limitacoes"
+    },
+    {
+      "texto": "Obrigado",
+      "intencao": "despedida"
+    },
+    {
+      "texto": "Valeu",
+      "intencao": "despedida"
+    },
+    {
+      "texto": "Encerrar conversa",
+      "intencao": "despedida"
+    },
+    {
+      "texto": "Até mais",
+      "intencao": "despedida"
+    },
+    {
+      "texto": "Muito obrigada",
+      "intencao": "despedida"
+    },
+    {
+      "texto": "Tchau",
+      "intencao": "despedida"
+    },
+    {
+      "texto": "Olá, como vai?",
+      "intencao": "saudacao"
+    },
+    {
+      "texto": "Oi, assistente",
+      "intencao": "saudacao"
+    },
+    {
+      "texto": "Olá, tudo certo?",
+      "intencao": "saudacao"
+    },
+    {
+      "texto": "Bom dia, AERIS",
+      "intencao": "saudacao"
+    },
+    {
+      "texto": "Boa tarde, assistente",
+      "intencao": "saudacao"
+    },
+    {
+      "texto": "Boa noite, AERIS",
+      "intencao": "saudacao"
+    },
+    {
+      "texto": "Prazer em conhecer você",
+      "intencao": "saudacao"
+    },
+    {
+      "texto": "Oi, podemos conversar?",
+      "intencao": "saudacao"
+    },
+    {
+      "texto": "Olá, você está aí?",
+      "intencao": "saudacao"
+    },
+    {
+      "texto": "Saudações",
+      "intencao": "saudacao"
+    },
+    {
+      "texto": "Defina PM2,5",
+      "intencao": "pm25"
+    },
+    {
+      "texto": "Qual o tamanho das partículas finas?",
+      "intencao": "pm25"
+    },
+    {
+      "texto": "O que são partículas suspensas?",
+      "intencao": "pm25"
+    },
+    {
+      "texto": "Me explique o material particulado fino",
+      "intencao": "pm25"
+    },
+    {
+      "texto": "Como podemos definir PM2,5?",
+      "intencao": "pm25"
+    },
+    {
+      "texto": "O que significa essa sigla PM2,5?",
+      "intencao": "pm25"
+    },
+    {
+      "texto": "Qual o significado de material particulado?",
+      "intencao": "pm25"
+    },
+    {
+      "texto": "Que tipo de partícula é o PM2,5?",
+      "intencao": "pm25"
+    },
+    {
+      "texto": "Quero entender o PM2,5",
+      "intencao": "pm25"
+    },
+    {
+      "texto": "Explique o conceito de partículas finas",
+      "intencao": "pm25"
+    },
+    {
+      "texto": "Como ocorre a dispersão pelo vento?",
+      "intencao": "vento"
+    },
+    {
+      "texto": "O ar em movimento transporta poluentes?",
+      "intencao": "vento"
+    },
+    {
+      "texto": "Qual o efeito das correntes de ar?",
+      "intencao": "vento"
+    },
+    {
+      "texto": "O vento espalha a poluição?",
+      "intencao": "vento"
+    },
+    {
+      "texto": "A ausência de vento afeta a dispersão?",
+      "intencao": "vento"
+    },
+    {
+      "texto": "Como o vento modifica a concentração?",
+      "intencao": "vento"
+    },
+    {
+      "texto": "O vento forte dispersa partículas?",
+      "intencao": "vento"
+    },
+    {
+      "texto": "Qual o papel do vento na atmosfera?",
+      "intencao": "vento"
+    },
+    {
+      "texto": "A circulação do ar influencia os poluentes?",
+      "intencao": "vento"
+    },
+    {
+      "texto": "Como funciona o transporte pelo vento?",
+      "intencao": "vento"
+    },
+    {
+      "texto": "Qual o efeito térmico sobre a poluição?",
+      "intencao": "temperatura"
+    },
+    {
+      "texto": "Como o aquecimento influencia a atmosfera?",
+      "intencao": "temperatura"
+    },
+    {
+      "texto": "O clima quente afeta os poluentes?",
+      "intencao": "temperatura"
+    },
+    {
+      "texto": "Qual o papel da temperatura na atmosfera?",
+      "intencao": "temperatura"
+    },
+    {
+      "texto": "Por que considerar as condições térmicas?",
+      "intencao": "temperatura"
+    },
+    {
+      "texto": "Como o frio altera as condições atmosféricas?",
+      "intencao": "temperatura"
+    },
+    {
+      "texto": "O aumento da temperatura afeta as partículas?",
+      "intencao": "temperatura"
+    },
+    {
+      "texto": "A temperatura interfere na dispersão?",
+      "intencao": "temperatura"
+    },
+    {
+      "texto": "Como as condições térmicas afetam o ar?",
+      "intencao": "temperatura"
+    },
+    {
+      "texto": "O calor influencia a concentração de poluentes?",
+      "intencao": "temperatura"
+    },
+    {
+      "texto": "Quero iniciar uma simulação",
+      "intencao": "simulacao"
+    },
+    {
+      "texto": "Como funciona a geração de cenários?",
+      "intencao": "simulacao"
+    },
+    {
+      "texto": "Quais dados devo inserir?",
+      "intencao": "simulacao"
+    },
+    {
+      "texto": "Gere um cenário ambiental",
+      "intencao": "simulacao"
+    },
+    {
+      "texto": "Como produzir perfis horários?",
+      "intencao": "simulacao"
+    },
+    {
+      "texto": "Gostaria de simular um dia",
+      "intencao": "simulacao"
+    },
+    {
+      "texto": "Como executar o modelo ambiental?",
+      "intencao": "simulacao"
+    },
+    {
+      "texto": "Quero criar três curvas",
+      "intencao": "simulacao"
+    },
+    {
+      "texto": "Quais são as entradas do simulador?",
+      "intencao": "simulacao"
+    },
+    {
+      "texto": "Como iniciar um experimento ambiental?",
+      "intencao": "simulacao"
+    },
+    {
+      "texto": "Quero verificar as diferenças entre curvas",
+      "intencao": "comparacao"
+    },
+    {
+      "texto": "Compare os cenários ambientais",
+      "intencao": "comparacao"
+    },
+    {
+      "texto": "Como avaliar duas condições diferentes?",
+      "intencao": "comparacao"
+    },
+    {
+      "texto": "Quero analisar as curvas lado a lado",
+      "intencao": "comparacao"
+    },
+    {
+      "texto": "Os cenários podem ser comparados?",
+      "intencao": "comparacao"
+    },
+    {
+      "texto": "Como distinguir os resultados?",
+      "intencao": "comparacao"
+    },
+    {
+      "texto": "Quero comparar os valores simulados",
+      "intencao": "comparacao"
+    },
+    {
+      "texto": "Como avaliar diferenças entre perfis?",
+      "intencao": "comparacao"
+    },
+    {
+      "texto": "Compare as condições ambientais",
+      "intencao": "comparacao"
+    },
+    {
+      "texto": "Como analisar dois resultados diferentes?",
+      "intencao": "comparacao"
+    },
+    {
+      "texto": "O que significa concentração máxima?",
+      "intencao": "picos"
+    },
+    {
+      "texto": "Como encontrar o máximo da curva?",
+      "intencao": "picos"
+    },
+    {
+      "texto": "Explique os valores máximos",
+      "intencao": "picos"
+    },
+    {
+      "texto": "Qual o significado de um pico?",
+      "intencao": "picos"
+    },
+    {
+      "texto": "Como localizar o pico horário?",
+      "intencao": "picos"
+    },
+    {
+      "texto": "O que representa o ponto mais alto?",
+      "intencao": "picos"
+    },
+    {
+      "texto": "Como identificar a concentração máxima?",
+      "intencao": "picos"
+    },
+    {
+      "texto": "O que significa o máximo do perfil?",
+      "intencao": "picos"
+    },
+    {
+      "texto": "Explique o maior nível de concentração",
+      "intencao": "picos"
+    },
+    {
+      "texto": "Como analisar os picos de poluição?",
+      "intencao": "picos"
+    },
+    {
+      "texto": "As curvas representam medições reais?",
+      "intencao": "limitacoes"
+    },
+    {
+      "texto": "Existe incerteza nos resultados?",
+      "intencao": "limitacoes"
+    },
+    {
+      "texto": "O modelo pode cometer erros?",
+      "intencao": "limitacoes"
+    },
+    {
+      "texto": "A simulação representa uma certeza?",
+      "intencao": "limitacoes"
+    },
+    {
+      "texto": "Os cenários são valores garantidos?",
+      "intencao": "limitacoes"
+    },
+    {
+      "texto": "Qual o grau de confiabilidade do modelo?",
+      "intencao": "limitacoes"
+    },
+    {
+      "texto": "Os resultados são apenas estimativas?",
+      "intencao": "limitacoes"
+    },
+    {
+      "texto": "O modelo substitui uma estação de medição?",
+      "intencao": "limitacoes"
+    },
+    {
+      "texto": "A AERIS possui restrições?",
+      "intencao": "limitacoes"
+    },
+    {
+      "texto": "Qual a diferença entre simulação e realidade?",
+      "intencao": "limitacoes"
+    },
+    {
+      "texto": "Até a próxima",
+      "intencao": "despedida"
+    },
+    {
+      "texto": "Nos vemos depois",
+      "intencao": "despedida"
+    },
+    {
+      "texto": "Muito obrigado",
+      "intencao": "despedida"
+    },
+    {
+      "texto": "Obrigada pela ajuda",
+      "intencao": "despedida"
+    },
+    {
+      "texto": "Vou encerrar por aqui",
+      "intencao": "despedida"
+    },
+    {
+      "texto": "Foi bom conversar",
+      "intencao": "despedida"
+    },
+    {
+      "texto": "Até outro dia",
+      "intencao": "despedida"
+    },
+    {
+      "texto": "Agradeço pela explicação",
+      "intencao": "despedida"
+    },
+    {
+      "texto": "Tchau, AERIS",
+      "intencao": "despedida"
+    },
+    {
+      "texto": "Finalizar conversa",
+      "intencao": "despedida"
+    }
+  ],
+  "validacao": [
+    {
+      "texto": "Oi",
+      "intencao": "saudacao"
+    },
+    {
+      "texto": "PM2,5 é poluição?",
+      "intencao": "pm25"
+    },
+    {
+      "texto": "O vento pode transportar partículas?",
+      "intencao": "vento"
+    },
+    {
+      "texto": "Qual é a relação entre temperatura e poluentes?",
+      "intencao": "temperatura"
+    },
+    {
+      "texto": "O que preciso informar para simular?",
+      "intencao": "simulacao"
+    },
+    {
+      "texto": "Como comparar as simulações?",
+      "intencao": "comparacao"
+    },
+    {
+      "texto": "Como interpretar o pico de concentração?",
+      "intencao": "picos"
+    },
+    {
+      "texto": "Posso confiar totalmente nos resultados?",
+      "intencao": "limitacoes"
+    },
+    {
+      "texto": "Até logo",
+      "intencao": "despedida"
+    }
+  ],
+  "teste": [
+    {
+      "texto": "Olá",
+      "intencao": "saudacao"
+    },
+    {
+      "texto": "Explique o PM2,5",
+      "intencao": "pm25"
+    },
+    {
+      "texto": "Como o vento afeta a poluição?",
+      "intencao": "vento"
+    },
+    {
+      "texto": "O calor aumenta a poluição?",
+      "intencao": "temperatura"
+    },
+    {
+      "texto": "Quero gerar uma curva de PM2,5",
+      "intencao": "simulacao"
+    },
+    {
+      "texto": "Quero comparar os resultados",
+      "intencao": "comparacao"
+    },
+    {
+      "texto": "O que são os picos dos cenários?",
+      "intencao": "picos"
+    },
+    {
+      "texto": "Os resultados são reais?",
+      "intencao": "limitacoes"
+    },
+    {
+      "texto": "Obrigada",
+      "intencao": "despedida"
+    }
+  ]
+}

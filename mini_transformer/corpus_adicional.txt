@@ -1,0 +1,28 @@
+A AERIS simula curvas de poluição para um dia hipotético.
+A concentração de partículas pode mudar entre a manhã e a noite.
+Um pico representa o maior valor observado em uma curva.
+O vento pode transportar poluentes entre diferentes regiões.
+A chuva pode remover parte das partículas presentes no ar.
+A estabilidade da atmosfera influencia a mistura do ar.
+A temperatura não determina sozinha a concentração de PM2,5.
+A emissão de veículos pode contribuir para a poluição urbana.
+As condições de uma estação não representam todas as cidades.
+A simulação depende das informações presentes no treinamento.
+Um resultado simulado precisa ser interpretado com cautela.
+O CVAE combina condições meteorológicas e variáveis latentes.
+O espaço latente permite gerar diferentes curvas para o mesmo clima.
+Uma curva gerada contém vinte e quatro valores horários.
+A validação ajuda a selecionar parâmetros do modelo.
+O conjunto de teste deve ficar separado do ajuste do modelo.
+Uma perda menor não garante uma frase cientificamente correta.
+O Transformer utiliza representações numéricas dos caracteres.
+Cada cabeça de atenção utiliza projeções distintas.
+A máscara causal impede consultar caracteres futuros.
+A camada de saída produz um escore para cada caractere.
+O algoritmo de treinamento compara a previsão e o alvo.
+A amostragem transforma probabilidades em escolhas de tokens.
+Um corpus pequeno limita a diversidade de padrões aprendidos.
+Textos repetidos podem favorecer a memorização.
+A perplexidade avalia probabilidades, não compreensão científica.
+O modelo deve indicar limites de interpretação dos resultados.
+As métricas revelam diferentes comportamentos.
