@@ -1,0 +1,24 @@
+# AERIS 2.0 - Dependencias do projeto
+
+# API e inferencia
+-r requirements-api.txt
+
+# Big Data e processamento
+pandas==3.1.1
+pyarrow==26.0.1
+
+# MLOps
+mlflow==3.18.0
+dvc==3.67.1
+
+# Testes automatizados
+pytest==9.2.0
+pytest-cov==7.1.0
+httpx==0.29.0
+
+# Interface original
+streamlit==1.67.0
+
+# Notebooks e visualizacao cientifica
+matplotlib==3.11.2
+ipykernel==7.4.0

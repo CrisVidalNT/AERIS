@@ -118,6 +118,122 @@
         </div>
       </section>
     </div>
+
+<section
+  id="laboratorio-transformer"
+  class="cartao laboratorio"
+  aria-labelledby="titulo-laboratorio"
+>
+  <div class="lab-cabecalho">
+    <div>
+      <span class="lab-etiqueta">AERIS 2.0 · Pesquisa experimental</span>
+      <h2 id="titulo-laboratorio">Laboratório Transformer</h2>
+      <p class="lab-descricao">
+        Explore a geração de caracteres e compare dois modelos
+        Transformer treinados com diferentes volumes de dados.
+      </p>
+    </div>
+    <span class="lab-selo">Módulo experimental</span>
+  </div>
+
+  <div class="lab-metricas">
+    <div>
+      <span>Experimento 1</span>
+      <strong>1.390 tokens</strong>
+      <small>Treinamento original</small>
+    </div>
+
+    <div>
+      <span>Experimento 2</span>
+      <strong>3.047 tokens</strong>
+      <small>Corpus ampliado</small>
+    </div>
+
+    <div>
+      <span>Arquitetura</span>
+      <strong>8.820 parâmetros</strong>
+      <small>2 blocos · 2 cabeças</small>
+    </div>
+  </div>
+
+  <div class="lab-conteudo">
+    <div class="lab-controles">
+      <h3>Configurar geração</h3>
+
+      <form id="form-transformer">
+        <fieldset disabled>
+          <label for="lab-inicio">Texto inicial</label>
+          <input
+            id="lab-inicio"
+            type="text"
+            value="A AERIS "
+            maxlength="100"
+            required
+          >
+
+          <label for="lab-temperatura">
+            Temperatura de geração
+          </label>
+          <input
+            id="lab-temperatura"
+            type="number"
+            min="0.2"
+            max="2"
+            step="0.1"
+            value="0.8"
+          >
+
+          <label for="lab-topk">Top-k</label>
+          <input
+            id="lab-topk"
+            type="number"
+            min="1"
+            max="52"
+            value="8"
+          >
+
+          <label for="lab-quantidade">
+            Caracteres a gerar
+          </label>
+          <input
+            id="lab-quantidade"
+            type="number"
+            min="20"
+            max="160"
+            value="100"
+          >
+
+          <button class="acao gerar" type="submit">
+            Gerar e comparar
+          </button>
+        </fieldset>
+      </form>
+    </div>
+
+    <div class="lab-resultados">
+      <h3>Comparação dos modelos</h3>
+
+      <div class="lab-saidas">
+        <div class="lab-saida">
+          <strong>Experimento 1</strong>
+          <span>Corpus original</span>
+          <pre id="lab-texto-exp1">Aguardando geração...</pre>
+        </div>
+
+        <div class="lab-saida">
+          <strong>Experimento 2</strong>
+          <span>Corpus ampliado</span>
+          <pre id="lab-texto-exp2">Aguardando geração...</pre>
+        </div>
+      </div>
+
+      <p class="lab-aviso" id="lab-estado" role="status">
+        Aguardando integração com o modelo Python.
+      </p>
+    </div>
+  </div>
+</section>
+
   </main>
 </body>
 </html>

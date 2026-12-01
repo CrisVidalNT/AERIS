@@ -244,43 +244,123 @@ $("form-simulacao").addEventListener("submit", evento => {
   }
 });
 
-$("form-chat").addEventListener("submit", evento => {
+
+// CHAT INTEGRADO — AERIS 2.0
+
+$("form-chat").addEventListener("submit", async evento => {
+
   evento.preventDefault();
+
   const texto = $("pergunta").value.trim();
+
   if (!texto) return;
 
   avisar();
   adicionarMensagem("usuario", texto);
   $("pergunta").value = "";
 
+  const botao = $("form-chat").querySelector(
+    'button[type="submit"]'
+  );
+
+  botao.disabled = true;
+
   try {
+
     const condicoes = lerCondicoes(texto);
 
-    if (!Object.keys(condicoes).length) {
-      if (ultimaSimulacao && /\bpicos?\b/i.test(texto)) {
-        const picos = ultimaSimulacao.curvas.map(encontrarPico);
-        const valores = picos.map(pico => pico.valor);
-        const indice = valores.indexOf(Math.max(...valores));
-        const pico = picos[indice];
-        adicionarMensagem("aeris",
-          `${NOMES[indice]} teve o maior pico simulado, ${formato.format(pico.valor)} µg/m³ às ${pico.hora}.`);
-      } else {
-        adicionarMensagem("aeris", `Use °C para temperatura e m/s para vento. ${EXEMPLO}`);
-      }
+    // 1. Pedidos de simulacao: CVAE original
+
+    if (Object.keys(condicoes).length) {
+
+      const { atual, base } = simularPedido(
+        condicoes,
+        ultimaSimulacao
+      );
+
+      renderizar(atual, base);
+
+      const resposta = base
+        ? `Comparei ${descrever(base)} com ${descrever(atual)} usando os mesmos sorteios. A tabela mostra os picos e os horários.`
+        : `Gerei três curvas para ${descrever(atual)}.`;
+
+      adicionarMensagem("aeris", resposta);
+
+      console.info("Método: CVAE");
+
       return;
     }
 
-    const { atual, base } = simularPedido(condicoes, ultimaSimulacao);
-    renderizar(atual, base);
+    // 2. Consultar resultados reais da simulacao
 
-    const resposta = base
-      ? `Comparei ${descrever(base)} com ${descrever(atual)} usando os mesmos sorteios. A tabela mostra os picos e os horários.`
-      : `Gerei três curvas para ${descrever(atual)}.`;
+    const consultaPico =
+      /\b(qual|maior|menor|quando|hor[aá]rio)\b/i.test(texto)
+      && /\bpicos?\b/i.test(texto)
+      && !/\bmenor\b/i.test(texto);
 
-    adicionarMensagem("aeris", resposta);
+    if (ultimaSimulacao && consultaPico) {
+
+      const picos = ultimaSimulacao.curvas.map(
+        encontrarPico
+      );
+
+      const valores = picos.map(pico => pico.valor);
+
+      const indice = valores.indexOf(
+        Math.max(...valores)
+      );
+
+      const pico = picos[indice];
+
+      adicionarMensagem(
+        "aeris",
+        `${NOMES[indice]} teve o maior pico simulado, ${formato.format(pico.valor)} µg/m³ às ${pico.hora}.`
+      );
+
+      console.info("Método: consulta ao CVAE");
+
+      return;
+    }
+
+    // 3. Perguntas conceituais: API Python
+
+    const requisicao = await fetch("/api/chat", {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+        pergunta: texto
+      })
+
+    });
+
+    if (!requisicao.ok) {
+      throw new Error(
+        "Não foi possível consultar o chat da AERIS."
+      );
+    }
+
+    const dados = await requisicao.json();
+
+    adicionarMensagem("aeris", dados.resposta);
+
+    console.info("Método:", dados.metodo);
+
   } catch (erro) {
+
     adicionarMensagem("aeris", erro.message);
+
+  } finally {
+
+    botao.disabled = false;
+    $("pergunta").focus();
+
   }
+
 });
 
 async function iniciar() {

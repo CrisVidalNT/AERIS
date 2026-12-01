@@ -1,0 +1,900 @@
+
+======================================================================
+02_modelagem_generativa.ipynb
+======================================================================
+
+--- CELULA 3 ---
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from IPython.display import display
+
+SEMENTE = 42
+caminho_relativo = Path("data/processed/aeris_dias_completos.npz")
+candidatos = [caminho_relativo, Path("..") / caminho_relativo]
+arquivo_dias = next((p for p in candidatos if p.is_file()), None)
+if arquivo_dias is None:
+    raise FileNotFoundError(
+        "Execute 01_exploracao.ipynb para gerar data/processed/aeris_dias_completos.npz."
+    )
+
+with np.load(arquivo_dias, allow_pickle=False) as dados:
+    datas = dados["datas"]
+    pm25 = dados["pm25"]
+    clima = dados["clima"]
+    estacao = dados["estacao"].item()
+
+if (
+    pm25.shape != (len(datas), 24)
+    or clima.shape != (len(datas), 2)
+    or np.isnat(datas).any()
+    or not (datas[1:] > datas[:-1]).all()
+    or not np.isfinite(pm25).all()
+    or not np.isfinite(clima).all()
+    or (pm25 < 0).any()
+):
+    raise ValueError("Dados diários inválidos. Exporte novamente pelo notebook 01.")
+
+corte_validacao = int(0.70 * len(datas))
+corte_teste = int(0.85 * len(datas))
+if not 0 < corte_validacao < corte_teste < len(datas):
+    raise ValueError("São necessários dias completos suficientes para três períodos.")
+
+treino = slice(0, corte_validacao)
+validacao = slice(corte_validacao, corte_teste)
+teste = slice(corte_teste, len(datas))
+
+resumo = []
+for nome, periodo in [("Treino", treino), ("Validação", validacao), ("Teste", teste)]:
+    dias = datas[periodo]
+    resumo.append((nome, len(dias), str(dias[0]), str(dias[-1])))
+
+print(f"Estação {estacao}")
+display(pd.DataFrame(resumo, columns=["Partição", "Dias", "Início", "Fim"]))
+
+RESULTADO:
+Estação Aotizhongxin
+
+
+RESULTADO:
+    Partição  Dias      Início         Fim
+0     Treino   878  2013-03-01  2015-12-07
+1  Validação   188  2015-12-08  2016-07-23
+2      Teste   189  2016-07-24  2017-02-28
+
+--- CELULA 4 ---
+log_pm25 = np.log1p(pm25)
+media_pm25 = log_pm25[treino].mean()
+escala_pm25 = log_pm25[treino].std() or 1.0
+media_clima = clima[treino].mean(axis=0)
+escala_clima = clima[treino].std(axis=0)
+escala_clima = np.where(escala_clima > 0, escala_clima, 1.0)
+
+x_treino = (log_pm25[treino] - media_pm25) / escala_pm25
+x_validacao = (log_pm25[validacao] - media_pm25) / escala_pm25
+c_treino = (clima[treino] - media_clima) / escala_clima
+c_validacao = (clima[validacao] - media_clima) / escala_clima
+
+--- CELULA 6 ---
+class CVAE:
+    def __init__(self, n_horas, n_condicoes, n_latente, n_oculta, rng):
+        self.n_latente = n_latente
+
+        def pesos(entrada, saida):
+            escala = np.sqrt(2 / (entrada + saida))
+            return rng.normal(0, escala, size=(entrada, saida))
+
+        self.parametros = {
+            "W_enc": pesos(n_horas + n_condicoes, n_oculta),
+            "b_enc": np.zeros(n_oculta),
+            "W_lat": pesos(n_oculta, 2 * n_latente),
+            "b_lat": np.zeros(2 * n_latente),
+            "W_dec": pesos(n_latente + n_condicoes, n_oculta),
+            "b_dec": np.zeros(n_oculta),
+            "W_saida": pesos(n_oculta, n_horas),
+            "b_saida": np.zeros(n_horas),
+        }
+
+    def decodificar(self, z, condicoes):
+        p = self.parametros
+        entrada = np.concatenate((z, condicoes), axis=1)
+        oculta = np.tanh(entrada @ p["W_dec"] + p["b_dec"])
+        curva = oculta @ p["W_saida"] + p["b_saida"]
+        return curva, entrada, oculta
+
+    def perda_e_gradientes(self, curvas, condicoes, epsilon, beta, retropropagar=True):
+        p = self.parametros
+        entrada_enc = np.concatenate((curvas, condicoes), axis=1)
+        oculta_enc = np.tanh(entrada_enc @ p["W_enc"] + p["b_enc"])
+        parametros_z = oculta_enc @ p["W_lat"] + p["b_lat"]
+        mu, logvar = np.split(parametros_z, 2, axis=1)
+        sigma = np.exp(logvar / 2)
+        z = mu + sigma * epsilon
+
+        reconstruidas, entrada_dec, oculta_dec = self.decodificar(z, condicoes)
+        erro = reconstruidas - curvas
+        reconstrucao = np.mean(erro ** 2)
+        kl = 0.5 * np.mean(np.sum(mu ** 2 + np.expm1(logvar) - logvar, axis=1))
+        perda = reconstrucao + beta * kl
+        if not retropropagar:
+            return perda, reconstrucao, kl, None
+
+        # Camadas do decodificador, da saída em direção a z.
+        grad_saida = 2 * erro / curvas.size
+        grad_dec = (grad_saida @ p["W_saida"].T) * (1 - oculta_dec ** 2)
+        grad_entrada_dec = grad_dec @ p["W_dec"].T
+        grad_z = grad_entrada_dec[:, :self.n_latente]
+
+        # Reparametrização de z e derivadas do termo KL.
+        beta_por_dia = beta / len(curvas)
+        grad_mu = grad_z + beta_por_dia * mu
+        grad_logvar = 0.5 * (
+            grad_z * sigma * epsilon + beta_por_dia * np.expm1(logvar)
+        )
+        grad_lat = np.concatenate((grad_mu, grad_logvar), axis=1)
+        grad_enc = (grad_lat @ p["W_lat"].T) * (1 - oculta_enc ** 2)
+
+        gradientes = {
+            "W_saida": oculta_dec.T @ grad_saida,
+            "b_saida": grad_saida.sum(axis=0),
+            "W_dec": entrada_dec.T @ grad_dec,
+            "b_dec": grad_dec.sum(axis=0),
+            "W_lat": oculta_enc.T @ grad_lat,
+            "b_lat": grad_lat.sum(axis=0),
+            "W_enc": entrada_enc.T @ grad_enc,
+            "b_enc": grad_enc.sum(axis=0),
+        }
+        return perda, reconstrucao, kl, gradientes
+
+--- CELULA 8 ---
+LATENTE = 4
+OCULTA = 48
+BETA_KL = 0.02
+EPOCAS = 160
+TAMANHO_LOTE = 64
+TAXA_APRENDIZADO = 0.002
+
+rng = np.random.default_rng(SEMENTE)
+modelo = CVAE(24, 2, LATENTE, OCULTA, rng)
+momentos = {nome: np.zeros_like(peso) for nome, peso in modelo.parametros.items()}
+momentos_quad = {nome: np.zeros_like(peso) for nome, peso in modelo.parametros.items()}
+epsilon_validacao = np.random.default_rng(SEMENTE + 1).normal(
+    size=(len(x_validacao), LATENTE)
+)
+
+historico = []
+menor_perda = np.inf
+passo = 0
+for epoca in range(1, EPOCAS + 1):
+    ordem = rng.permutation(len(x_treino))
+    perda_acumulada = 0.0
+    for inicio in range(0, len(ordem), TAMANHO_LOTE):
+        lote = ordem[inicio:inicio + TAMANHO_LOTE]
+        epsilon = rng.normal(size=(len(lote), LATENTE))
+        perda, _, _, gradientes = modelo.perda_e_gradientes(
+            x_treino[lote], c_treino[lote], epsilon, BETA_KL
+        )
+        perda_acumulada += perda * len(lote)
+
+        passo += 1
+        for nome, gradiente in gradientes.items():
+            momentos[nome] = 0.9 * momentos[nome] + 0.1 * gradiente
+            momentos_quad[nome] = 0.999 * momentos_quad[nome] + 0.001 * gradiente ** 2
+            media_corrigida = momentos[nome] / (1 - 0.9 ** passo)
+            variancia_corrigida = momentos_quad[nome] / (1 - 0.999 ** passo)
+            modelo.parametros[nome] -= TAXA_APRENDIZADO * media_corrigida / (
+                np.sqrt(variancia_corrigida) + 1e-8
+            )
+
+    perda_val, reconstrucao_val, kl_val, _ = modelo.perda_e_gradientes(
+        x_validacao, c_validacao, epsilon_validacao, BETA_KL, retropropagar=False
+    )
+    if not np.isfinite([perda_acumulada, perda_val]).all():
+        raise FloatingPointError("O treino divergiu. Reduza TAXA_APRENDIZADO e rode novamente.")
+
+    historico.append((
+        epoca, perda_acumulada / len(ordem), perda_val, reconstrucao_val, kl_val
+    ))
+    if perda_val < menor_perda:
+        menor_perda = perda_val
+        melhor_epoca = epoca
+        melhores_parametros = {nome: peso.copy() for nome, peso in modelo.parametros.items()}
+
+modelo.parametros = melhores_parametros
+historico = pd.DataFrame(
+    historico, columns=["Época", "Treino", "Validação", "Reconstrução (val.)", "KL (val.)"]
+)
+print(f"Época selecionada: {melhor_epoca} | perda de validação: {menor_perda:.4f}")
+display(historico.loc[historico["Época"].eq(melhor_epoca)].round(4))
+
+RESULTADO:
+Época selecionada: 158 | perda de validação: 0.1861
+
+
+RESULTADO:
+     Época  Treino  Validação  Reconstrução (val.)  KL (val.)
+157    158  0.1789     0.1861               0.1022     4.1929
+
+--- CELULA 9 ---
+fig, ax = plt.subplots(figsize=(8.6, 3.6), layout="constrained")
+ax.plot(historico["Época"], historico["Treino"], color="#8B3657", label="Treino")
+ax.plot(historico["Época"], historico["Validação"], color="#33587E", label="Validação")
+ax.axvline(melhor_epoca, linestyle="--", color="#666666", label="Época selecionada")
+ax.set(xlabel="Época", ylabel="Perda total", title="AERIS | Aprendizado do CVAE")
+ax.grid(alpha=0.2)
+ax.legend(frameon=False)
+plt.show()
+
+RESULTADO:
+<Figure size 860x360 with 1 Axes>
+
+--- CELULA 11 ---
+def gerar_curvas(condicoes_diarias, semente):
+    condicoes = np.asarray(condicoes_diarias, dtype=float)
+    if condicoes.ndim != 2 or condicoes.shape[1] != 2 or not np.isfinite(condicoes).all():
+        raise ValueError("Forneça uma linha [temperatura em °C, vento em m/s] por curva.")
+    c = (condicoes - media_clima) / escala_clima
+    rng_geracao = np.random.default_rng(semente)
+    z = rng_geracao.normal(size=(len(c), modelo.n_latente))
+    curvas_padronizadas, _, _ = modelo.decodificar(z, c)
+    curvas = np.expm1(curvas_padronizadas * escala_pm25 + media_pm25)
+    return np.maximum(curvas, 0)
+
+
+centro_clima = np.median(c_treino, axis=0)
+dia_demo = np.argmin(np.sum((c_treino - centro_clima) ** 2, axis=1))
+temperatura, vento = clima[treino][dia_demo]
+
+# Para experimentar, atribua outros valores a temperatura e vento aqui.
+condicoes_demo = np.repeat([[temperatura, vento]], repeats=3, axis=0)
+cenarios = gerar_curvas(condicoes_demo, semente=SEMENTE + 2)
+
+fig, ax = plt.subplots(figsize=(9.2, 4.3), layout="constrained")
+horas = np.arange(24)
+cores = ["#7C3152", "#33587E", "#457269"]
+for numero, (curva, cor) in enumerate(zip(cenarios, cores), start=1):
+    ax.plot(horas, curva, color=cor, linewidth=2.2, label=f"Cenário {numero}")
+ax.set(
+    xlabel="Hora do dia",
+    ylabel="PM2,5 (µg/m³)",
+    title=f"{estacao} | {temperatura:.1f} °C e {vento:.1f} m/s de vento",
+    xticks=[0, 3, 6, 9, 12, 15, 18, 21, 23],
+    xlim=(0, 23),
+    ylim=(0, None),
+)
+ax.grid(alpha=0.2)
+ax.legend(frameon=False)
+plt.show()
+
+RESULTADO:
+<Figure size 920x430 with 1 Axes>
+
+--- CELULA 13 ---
+N_POR_DIA = 16
+clima_para_teste = np.repeat(clima[teste], repeats=N_POR_DIA, axis=0)
+geradas_teste = gerar_curvas(clima_para_teste, semente=SEMENTE + 3)
+sorteios = np.random.default_rng(SEMENTE + 4).integers(
+    len(x_treino), size=len(geradas_teste)
+)
+referencia = pm25[treino][sorteios]
+
+def resumir_curvas(curvas):
+    indicadores = {
+        "Média diária": curvas.mean(axis=1),
+        "Pico diário": curvas.max(axis=1),
+        "Variação absoluta média entre horas": np.abs(np.diff(curvas, axis=1)).mean(axis=1),
+    }
+    resumo = {}
+    for nome, valores in indicadores.items():
+        resumo[f"{nome} · mediana"] = np.median(valores)
+        resumo[f"{nome} · p90"] = np.quantile(valores, 0.90)
+    return resumo
+
+comparacao = pd.DataFrame({
+    "Dias observados no teste": resumir_curvas(pm25[teste]),
+    "Cenários do CVAE": resumir_curvas(geradas_teste),
+    "Dias sorteados do treino": resumir_curvas(referencia),
+}).rename_axis("Indicador (µg/m³)")
+display(comparacao.round(2))
+
+fig, ax = plt.subplots(figsize=(9, 3.7), layout="constrained")
+ax.plot(horas, pm25[teste].mean(axis=0), label="Teste observado", color="#252D38")
+ax.plot(horas, geradas_teste.mean(axis=0), label="CVAE", color="#8B3657", linewidth=2.4)
+ax.plot(horas, referencia.mean(axis=0), label="Referência do treino",
+        color="#557987", linestyle="--")
+ax.set(xlabel="Hora do dia", ylabel="PM2,5 médio (µg/m³)",
+       title="AERIS | Perfil médio de 24 horas", xlim=(0, 23))
+ax.grid(alpha=0.2)
+ax.legend(frameon=False)
+plt.show()
+
+RESULTADO:
+                                               Dias observados no teste  \
+Indicador (µg/m³)                                                         
+Média diária · mediana                                            58.67   
+Média diária · p90                                               207.74   
+Pico diário · mediana                                            126.00   
+Pico diário · p90                                                334.40   
+Variação absoluta média entre horas · mediana                      9.09   
+Variação absoluta média entre horas · p90                         21.94   
+
+                                               Cenários do CVAE  \
+Indicador (µg/m³)                                                 
+Média diária · mediana                                    58.74   
+Média diária · p90                                       158.84   
+Pico diário · mediana                                    105.57   
+Pico diário · p90                                        255.88   
+Variação absoluta média entre horas · mediana              4.60   
+Variação absoluta média entre horas · p90                 11.84   
+
+                                               Dias sorteados do treino  
+Indicador (µg/m³)                                                        
+Média diária · mediana                                            64.38  
+Média diária · p90                                               162.77  
+Pico diário · mediana                                            129.00  
+Pico diário · p90                                                268.00  
+Variação absoluta média entre horas · mediana                      9.48  
+Variação absoluta média entre horas · p90                         18.00  
+
+RESULTADO:
+<Figure size 900x370 with 1 Axes>
+
+======================================================================
+03_ajuste_temporal.ipynb
+======================================================================
+
+--- CELULA 3 ---
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from IPython.display import display
+
+SEMENTE = 42
+caminho_relativo = Path("data/processed/aeris_dias_completos.npz")
+candidatos = [caminho_relativo, Path("..") / caminho_relativo]
+arquivo_dias = next((p for p in candidatos if p.is_file()), None)
+if arquivo_dias is None:
+    raise FileNotFoundError(
+        "Execute 01_exploracao.ipynb para gerar data/processed/aeris_dias_completos.npz."
+    )
+
+with np.load(arquivo_dias, allow_pickle=False) as dados:
+    datas = dados["datas"]
+    pm25 = dados["pm25"]
+    clima = dados["clima"]
+    estacao = dados["estacao"].item()
+
+if (
+    pm25.shape != (len(datas), 24)
+    or clima.shape != (len(datas), 2)
+    or np.isnat(datas).any()
+    or not (datas[1:] > datas[:-1]).all()
+    or not np.isfinite(pm25).all()
+    or not np.isfinite(clima).all()
+    or (pm25 < 0).any()
+):
+    raise ValueError("Dados diários inválidos. Exporte novamente pelo notebook 01.")
+
+corte_validacao = int(0.70 * len(datas))
+corte_teste = int(0.85 * len(datas))
+if not 0 < corte_validacao < corte_teste < len(datas):
+    raise ValueError("São necessários dias completos suficientes para três períodos.")
+
+treino = slice(0, corte_validacao)
+validacao = slice(corte_validacao, corte_teste)
+teste = slice(corte_teste, len(datas))
+
+resumo = []
+for nome, periodo in [("Treino", treino), ("Validação", validacao), ("Teste", teste)]:
+    dias = datas[periodo]
+    resumo.append((nome, len(dias), str(dias[0]), str(dias[-1])))
+
+print(f"Estação {estacao}")
+display(pd.DataFrame(resumo, columns=["Partição", "Dias", "Início", "Fim"]))
+
+RESULTADO:
+Estação Aotizhongxin
+
+
+RESULTADO:
+    Partição  Dias      Início         Fim
+0     Treino   878  2013-03-01  2015-12-07
+1  Validação   188  2015-12-08  2016-07-23
+2      Teste   189  2016-07-24  2017-02-28
+
+--- CELULA 4 ---
+log_pm25_treino = np.log1p(pm25[treino])
+log_pm25_validacao = np.log1p(pm25[validacao])
+media_pm25 = log_pm25_treino.mean()
+escala_pm25 = log_pm25_treino.std() or 1.0
+media_clima = clima[treino].mean(axis=0)
+escala_clima = clima[treino].std(axis=0)
+escala_clima = np.where(escala_clima > 0, escala_clima, 1.0)
+
+x_treino = (log_pm25_treino - media_pm25) / escala_pm25
+x_validacao = (log_pm25_validacao - media_pm25) / escala_pm25
+c_treino = (clima[treino] - media_clima) / escala_clima
+c_validacao = (clima[validacao] - media_clima) / escala_clima
+
+--- CELULA 6 ---
+class CVAE:
+    def __init__(self, n_horas, n_condicoes, n_latente, n_oculta, rng):
+        self.n_latente = n_latente
+
+        def pesos(entrada, saida):
+            escala = np.sqrt(2 / (entrada + saida))
+            return rng.normal(0, escala, size=(entrada, saida))
+
+        self.parametros = {
+            "W_enc": pesos(n_horas + n_condicoes, n_oculta),
+            "b_enc": np.zeros(n_oculta),
+            "W_lat": pesos(n_oculta, 2 * n_latente),
+            "b_lat": np.zeros(2 * n_latente),
+            "W_dec": pesos(n_latente + n_condicoes, n_oculta),
+            "b_dec": np.zeros(n_oculta),
+            "W_saida": pesos(n_oculta, n_horas),
+            "b_saida": np.zeros(n_horas),
+        }
+
+    def decodificar(self, z, condicoes):
+        p = self.parametros
+        entrada = np.concatenate((z, condicoes), axis=1)
+        oculta = np.tanh(entrada @ p["W_dec"] + p["b_dec"])
+        curva = oculta @ p["W_saida"] + p["b_saida"]
+        return curva, entrada, oculta
+
+    def perda_e_gradientes(
+        self, curvas, condicoes, epsilon, beta, peso_temporal=0.0, retropropagar=True
+    ):
+        p = self.parametros
+        entrada_enc = np.concatenate((curvas, condicoes), axis=1)
+        oculta_enc = np.tanh(entrada_enc @ p["W_enc"] + p["b_enc"])
+        parametros_z = oculta_enc @ p["W_lat"] + p["b_lat"]
+        mu, logvar = np.split(parametros_z, 2, axis=1)
+        sigma = np.exp(logvar / 2)
+        z = mu + sigma * epsilon
+
+        reconstruidas, entrada_dec, oculta_dec = self.decodificar(z, condicoes)
+        erro = reconstruidas - curvas
+        reconstrucao = np.mean(erro ** 2)
+        kl = 0.5 * np.mean(np.sum(mu ** 2 + np.expm1(logvar) - logvar, axis=1))
+        erro_diferencas = np.diff(erro, axis=1)
+        perda_temporal = np.mean(erro_diferencas ** 2)
+        perda = reconstrucao + beta * kl + peso_temporal * perda_temporal
+        if not retropropagar:
+            return perda, reconstrucao, kl, perda_temporal, None
+
+        # Camadas do decodificador, da saída em direção a z.
+        grad_saida = 2 * erro / curvas.size
+        grad_diferencas = 2 * peso_temporal * erro_diferencas / erro_diferencas.size
+        grad_saida[:, :-1] -= grad_diferencas
+        grad_saida[:, 1:] += grad_diferencas
+        grad_dec = (grad_saida @ p["W_saida"].T) * (1 - oculta_dec ** 2)
+        grad_entrada_dec = grad_dec @ p["W_dec"].T
+        grad_z = grad_entrada_dec[:, :self.n_latente]
+
+        # Reparametrização de z e derivadas do termo KL.
+        beta_por_dia = beta / len(curvas)
+        grad_mu = grad_z + beta_por_dia * mu
+        grad_logvar = 0.5 * (
+            grad_z * sigma * epsilon + beta_por_dia * np.expm1(logvar)
+        )
+        grad_lat = np.concatenate((grad_mu, grad_logvar), axis=1)
+        grad_enc = (grad_lat @ p["W_lat"].T) * (1 - oculta_enc ** 2)
+
+        gradientes = {
+            "W_saida": oculta_dec.T @ grad_saida,
+            "b_saida": grad_saida.sum(axis=0),
+            "W_dec": entrada_dec.T @ grad_dec,
+            "b_dec": grad_dec.sum(axis=0),
+            "W_lat": oculta_enc.T @ grad_lat,
+            "b_lat": grad_lat.sum(axis=0),
+            "W_enc": entrada_enc.T @ grad_enc,
+            "b_enc": grad_enc.sum(axis=0),
+        }
+        return perda, reconstrucao, kl, perda_temporal, gradientes
+
+--- CELULA 8 ---
+LATENTE = 4
+OCULTA = 48
+BETA_KL = 0.02
+EPOCAS = 160
+TAMANHO_LOTE = 64
+TAXA_APRENDIZADO = 0.002
+PESO_TEMPORAL = 3.0
+
+
+def treinar_cvae(peso_temporal):
+    rng = np.random.default_rng(SEMENTE)
+    modelo = CVAE(24, 2, LATENTE, OCULTA, rng)
+    momentos = {nome: np.zeros_like(peso) for nome, peso in modelo.parametros.items()}
+    momentos_quad = {nome: np.zeros_like(peso) for nome, peso in modelo.parametros.items()}
+    epsilon_validacao = np.random.default_rng(SEMENTE + 1).normal(
+        size=(len(x_validacao), LATENTE)
+    )
+
+    historico = []
+    menor_perda = np.inf
+    passo = 0
+    for epoca in range(1, EPOCAS + 1):
+        ordem = rng.permutation(len(x_treino))
+        perda_acumulada = 0.0
+        for inicio in range(0, len(ordem), TAMANHO_LOTE):
+            lote = ordem[inicio:inicio + TAMANHO_LOTE]
+            epsilon = rng.normal(size=(len(lote), LATENTE))
+            perda, _, _, _, gradientes = modelo.perda_e_gradientes(
+                x_treino[lote], c_treino[lote], epsilon, BETA_KL, peso_temporal
+            )
+            perda_acumulada += perda * len(lote)
+
+            passo += 1
+            for nome, gradiente in gradientes.items():
+                momentos[nome] = 0.9 * momentos[nome] + 0.1 * gradiente
+                momentos_quad[nome] = 0.999 * momentos_quad[nome] + 0.001 * gradiente ** 2
+                media_corrigida = momentos[nome] / (1 - 0.9 ** passo)
+                variancia_corrigida = momentos_quad[nome] / (1 - 0.999 ** passo)
+                modelo.parametros[nome] -= TAXA_APRENDIZADO * media_corrigida / (
+                    np.sqrt(variancia_corrigida) + 1e-8
+                )
+
+        perda_val, reconstrucao_val, kl_val, temporal_val, _ = modelo.perda_e_gradientes(
+            x_validacao, c_validacao, epsilon_validacao, BETA_KL,
+            peso_temporal, retropropagar=False
+        )
+        if not np.isfinite([perda_acumulada, perda_val]).all():
+            raise FloatingPointError("O treino divergiu. Reduza TAXA_APRENDIZADO e rode novamente.")
+
+        historico.append((
+            epoca, perda_acumulada / len(ordem), perda_val,
+            reconstrucao_val, kl_val, temporal_val
+        ))
+        if perda_val < menor_perda:
+            menor_perda = perda_val
+            melhor_epoca = epoca
+            melhores_parametros = {nome: peso.copy() for nome, peso in modelo.parametros.items()}
+
+    modelo.parametros = melhores_parametros
+    historico = pd.DataFrame(
+        historico, columns=[
+            "Época", "Treino", "Validação", "Reconstrução (val.)",
+            "KL (val.)", "Diferenças horárias (val.)",
+        ]
+    )
+    return modelo, historico, melhor_epoca
+
+--- CELULA 9 ---
+ORIGINAL = "CVAE original"
+TEMPORAL = "CVAE com perda temporal"
+OBSERVADOS = "Dias observados na validação"
+REFERENCIA = "Dias sorteados do treino"
+
+modelos = {}
+epocas_selecionadas = []
+for nome, peso in [(ORIGINAL, 0.0), (TEMPORAL, PESO_TEMPORAL)]:
+    print(f"Treinando {nome} (λ = {peso:g})", flush=True)
+    modelo, historico, epoca = treinar_cvae(peso)
+    modelos[nome] = modelo
+    linha = historico.loc[historico["Época"].eq(epoca)].iloc[0]
+    epocas_selecionadas.append({
+        "Versão": nome,
+        "λ": peso,
+        "Época selecionada": epoca,
+        "Reconstrução na validação": linha["Reconstrução (val.)"],
+        "Diferenças horárias na validação": linha["Diferenças horárias (val.)"],
+    })
+
+display(pd.DataFrame(epocas_selecionadas).set_index("Versão").round(4))
+
+RESULTADO:
+Treinando CVAE original (λ = 0)
+Treinando CVAE com perda temporal (λ = 3)
+
+
+RESULTADO:
+                           λ  Época selecionada  Reconstrução na validação  \
+Versão                                                                       
+CVAE original            0.0                158                     0.1022   
+CVAE com perda temporal  3.0                125                     0.0997   
+
+                         Diferenças horárias na validação  
+Versão                                                     
+CVAE original                                      0.0780  
+CVAE com perda temporal                            0.0765  
+
+--- CELULA 11 ---
+def gerar_curvas(modelo, condicoes_diarias, semente):
+    condicoes = np.asarray(condicoes_diarias, dtype=float)
+    if condicoes.ndim != 2 or condicoes.shape[1] != 2 or not np.isfinite(condicoes).all():
+        raise ValueError("Forneça uma linha [temperatura em °C, vento em m/s] por curva.")
+    c = (condicoes - media_clima) / escala_clima
+    rng_geracao = np.random.default_rng(semente)
+    z = rng_geracao.normal(size=(len(c), modelo.n_latente))
+    curvas_padronizadas, _, _ = modelo.decodificar(z, c)
+    curvas = np.expm1(curvas_padronizadas * escala_pm25 + media_pm25)
+    return np.maximum(curvas, 0)
+
+
+def resumir_curvas(curvas):
+    indicadores = {
+        "Média diária": curvas.mean(axis=1),
+        "Pico diário": curvas.max(axis=1),
+        "Variação absoluta média entre horas": np.abs(np.diff(curvas, axis=1)).mean(axis=1),
+    }
+    resumo = {}
+    for nome, valores in indicadores.items():
+        resumo[f"{nome} · mediana"] = np.median(valores)
+        resumo[f"{nome} · p90"] = np.quantile(valores, 0.90)
+    return resumo
+
+--- CELULA 12 ---
+N_POR_DIA = 16
+clima_para_validar = np.repeat(clima[validacao], N_POR_DIA, axis=0)
+curvas_por_versao = {
+    nome: gerar_curvas(modelo, clima_para_validar, semente=SEMENTE + 3)
+    for nome, modelo in modelos.items()
+}
+sorteios = np.random.default_rng(SEMENTE + 4).integers(
+    len(x_treino), size=len(clima_para_validar)
+)
+curvas_referencia = pm25[treino][sorteios]
+
+comparacao_validacao = pd.DataFrame({
+    OBSERVADOS: resumir_curvas(pm25[validacao]),
+    ORIGINAL: resumir_curvas(curvas_por_versao[ORIGINAL]),
+    TEMPORAL: resumir_curvas(curvas_por_versao[TEMPORAL]),
+    REFERENCIA: resumir_curvas(curvas_referencia),
+}).rename_axis("Indicador na validação (µg/m³)")
+display(comparacao_validacao.round(2))
+
+distancias = (
+    comparacao_validacao[[ORIGINAL, TEMPORAL, REFERENCIA]]
+    .sub(comparacao_validacao[OBSERVADOS], axis=0)
+    .abs()
+)
+distancias["Mudança com perda temporal"] = distancias[TEMPORAL] - distancias[ORIGINAL]
+display(distancias.rename_axis("Distância ao observado (µg/m³)").round(2))
+
+RESULTADO:
+                                               Dias observados na validação  \
+Indicador na validação (µg/m³)                                                
+Média diária · mediana                                                58.27   
+Média diária · p90                                                   163.81   
+Pico diário · mediana                                                113.00   
+Pico diário · p90                                                    306.20   
+Variação absoluta média entre horas · mediana                          8.76   
+Variação absoluta média entre horas · p90                             19.11   
+
+                                               CVAE original  \
+Indicador na validação (µg/m³)                                 
+Média diária · mediana                                 45.64   
+Média diária · p90                                    129.68   
+Pico diário · mediana                                  79.93   
+Pico diário · p90                                     217.63   
+Variação absoluta média entre horas · mediana           3.59   
+Variação absoluta média entre horas · p90              10.25   
+
+                                               CVAE com perda temporal  \
+Indicador na validação (µg/m³)                                           
+Média diária · mediana                                           46.64   
+Média diária · p90                                              136.78   
+Pico diário · mediana                                            84.86   
+Pico diário · p90                                               255.10   
+Variação absoluta média entre horas · mediana                     3.84   
+Variação absoluta média entre horas · p90                        12.24   
+
+                                               Dias sorteados do treino  
+Indicador na validação (µg/m³)                                           
+Média diária · mediana                                            64.38  
+Média diária · p90                                               161.75  
+Pico diário · mediana                                            129.00  
+Pico diário · p90                                                266.00  
+Variação absoluta média entre horas · mediana                      9.48  
+Variação absoluta média entre horas · p90                         18.00  
+
+RESULTADO:
+                                               CVAE original  \
+Distância ao observado (µg/m³)                                 
+Média diária · mediana                                 12.63   
+Média diária · p90                                     34.13   
+Pico diário · mediana                                  33.07   
+Pico diário · p90                                      88.57   
+Variação absoluta média entre horas · mediana           5.17   
+Variação absoluta média entre horas · p90               8.86   
+
+                                               CVAE com perda temporal  \
+Distância ao observado (µg/m³)                                           
+Média diária · mediana                                           11.63   
+Média diária · p90                                               27.04   
+Pico diário · mediana                                            28.14   
+Pico diário · p90                                                51.10   
+Variação absoluta média entre horas · mediana                     4.93   
+Variação absoluta média entre horas · p90                         6.87   
+
+                                               Dias sorteados do treino  \
+Distância ao observado (µg/m³)                                            
+Média diária · mediana                                             6.10   
+Média diária · p90                                                 2.06   
+Pico diário · mediana                                             16.00   
+Pico diário · p90                                                 40.20   
+Variação absoluta média entre horas · mediana                      0.72   
+Variação absoluta média entre horas · p90                          1.11   
+
+                                               Mudança com perda temporal  
+Distância ao observado (µg/m³)                                             
+Média diária · mediana                                              -1.00  
+Média diária · p90                                                  -7.10  
+Pico diário · mediana                                               -4.94  
+Pico diário · p90                                                  -37.47  
+Variação absoluta média entre horas · mediana                       -0.25  
+Variação absoluta média entre horas · p90                           -1.99  
+
+--- CELULA 13 ---
+def mostrar_indicadores(comparacao):
+    fig, eixos = plt.subplots(1, 2, figsize=(10.5, 4.3), layout="constrained")
+    fig.suptitle("AERIS | Variação horária e picos na validação", fontsize=14)
+    nomes = [OBSERVADOS, ORIGINAL, TEMPORAL, REFERENCIA]
+    rotulos = ["Observado", "CVAE\noriginal", "CVAE com\nperda temporal", "Referência\ndo treino"]
+    cores = ["#344054", "#A1637C", "#703754", "#56808B"]
+    indicadores = [
+        ("Variação absoluta média entre horas · mediana", "Variação entre horas · mediana"),
+        ("Pico diário · p90", "Pico diário · p90"),
+    ]
+    for ax, (indicador, titulo) in zip(eixos, indicadores):
+        valores = comparacao.loc[indicador, nomes]
+        barras = ax.bar(rotulos, valores, color=cores, width=0.68)
+        ax.bar_label(barras, labels=[f"{v:.2f}".replace(".", ",") for v in valores],
+                     padding=3, fontsize=9)
+        ax.set(title=titulo, ylabel="PM2,5 (µg/m³)")
+        ax.set_ylim(0, max(1, valores.max() * 1.19))
+        ax.grid(axis="y", alpha=0.2)
+        ax.set_axisbelow(True)
+        ax.tick_params(axis="x", labelsize=9)
+    plt.show()
+
+
+mostrar_indicadores(comparacao_validacao)
+
+RESULTADO:
+<Figure size 1050x430 with 2 Axes>
+
+--- CELULA 14 ---
+clima_teste = np.repeat(clima[teste], repeats=N_POR_DIA, axis=0)
+
+curvas_original = gerar_curvas(
+    modelos[ORIGINAL], clima_teste, semente=SEMENTE + 3
+)
+curvas_temporal = gerar_curvas(
+    modelos[TEMPORAL], clima_teste, semente=SEMENTE + 3
+)
+
+sorteios_teste = np.random.default_rng(SEMENTE + 4).integers(
+    len(pm25[treino]), size=len(clima_teste)
+)
+curvas_referencia = pm25[treino][sorteios_teste]
+
+observados = "Dias observados no teste"
+peso_treinado = epocas_selecionadas[1]["λ"]
+
+comparacao_teste = pd.DataFrame({
+    observados: resumir_curvas(pm25[teste]),
+    "CVAE original": resumir_curvas(curvas_original),
+    f"CVAE com λ={peso_treinado:g}": resumir_curvas(curvas_temporal),
+    "Dias sorteados do treino": resumir_curvas(curvas_referencia),
+})
+
+display(comparacao_teste.rename_axis("Indicador no teste (µg/m³)").round(2))
+
+distancias_teste = (
+    comparacao_teste.drop(columns=observados)
+    .sub(comparacao_teste[observados], axis=0)
+    .abs()
+)
+display(distancias_teste.rename_axis("Distância ao observado (µg/m³)").round(2))
+
+RESULTADO:
+                                               Dias observados no teste  \
+Indicador no teste (µg/m³)                                                
+Média diária · mediana                                            58.67   
+Média diária · p90                                               207.74   
+Pico diário · mediana                                            126.00   
+Pico diário · p90                                                334.40   
+Variação absoluta média entre horas · mediana                      9.09   
+Variação absoluta média entre horas · p90                         21.94   
+
+                                               CVAE original  CVAE com λ=3  \
+Indicador no teste (µg/m³)                                                   
+Média diária · mediana                                 58.74         60.53   
+Média diária · p90                                    158.84        168.65   
+Pico diário · mediana                                 105.57        112.33   
+Pico diário · p90                                     255.88        299.36   
+Variação absoluta média entre horas · mediana           4.60          4.96   
+Variação absoluta média entre horas · p90              11.84         14.16   
+
+                                               Dias sorteados do treino  
+Indicador no teste (µg/m³)                                               
+Média diária · mediana                                            64.38  
+Média diária · p90                                               162.77  
+Pico diário · mediana                                            129.00  
+Pico diário · p90                                                268.00  
+Variação absoluta média entre horas · mediana                      9.48  
+Variação absoluta média entre horas · p90                         18.00  
+
+RESULTADO:
+                                               CVAE original  CVAE com λ=3  \
+Distância ao observado (µg/m³)                                               
+Média diária · mediana                                  0.07          1.86   
+Média diária · p90                                     48.91         39.09   
+Pico diário · mediana                                  20.43         13.67   
+Pico diário · p90                                      78.52         35.04   
+Variação absoluta média entre horas · mediana           4.49          4.13   
+Variação absoluta média entre horas · p90              10.10          7.78   
+
+                                               Dias sorteados do treino  
+Distância ao observado (µg/m³)                                           
+Média diária · mediana                                             5.71  
+Média diária · p90                                                44.97  
+Pico diário · mediana                                              3.00  
+Pico diário · p90                                                 66.40  
+Variação absoluta média entre horas · mediana                      0.39  
+Variação absoluta média entre horas · p90                          3.94  
+
+--- CELULA 15 ---
+from tempfile import TemporaryDirectory
+
+modelo_final = modelos[TEMPORAL]
+peso_treinado = epocas_selecionadas[1]["λ"]
+
+if peso_treinado != 3.0:
+    raise ValueError("Execute o treino com PESO_TEMPORAL = 3.0 antes de exportar.")
+
+pasta_modelos = arquivo_dias.resolve().parents[2] / "models"
+pasta_modelos.mkdir(exist_ok=True)
+destino = pasta_modelos / "aeris_cvae_lambda3.npz"
+pesos = modelo_final.parametros
+
+with TemporaryDirectory(dir=pasta_modelos) as pasta_temporaria:
+    temporario = Path(pasta_temporaria) / destino.name
+    np.savez_compressed(
+        temporario,
+        W_dec=pesos["W_dec"],
+        b_dec=pesos["b_dec"],
+        W_saida=pesos["W_saida"],
+        b_saida=pesos["b_saida"],
+        media_clima=media_clima,
+        escala_clima=escala_clima,
+        media_pm25=media_pm25,
+        escala_pm25=escala_pm25,
+        n_latente=modelo_final.n_latente,
+        estacao=estacao,
+        peso_temporal=peso_treinado,
+    )
+
+    # Recarrega o arquivo e gera uma curva com a mesma condição e semente.
+    condicao = clima[treino][:1]
+    curva_esperada = gerar_curvas(modelo_final, condicao, semente=SEMENTE)
+
+    with np.load(temporario, allow_pickle=False) as pacote:
+        c = (condicao - pacote["media_clima"]) / pacote["escala_clima"]
+        z = np.random.default_rng(SEMENTE).normal(
+            size=(1, int(pacote["n_latente"].item()))
+        )
+        entrada = np.concatenate((z, c), axis=1)
+        oculta = np.tanh(entrada @ pacote["W_dec"] + pacote["b_dec"])
+        saida = oculta @ pacote["W_saida"] + pacote["b_saida"]
+        curva_exportada = np.maximum(
+            np.expm1(saida * pacote["escala_pm25"] + pacote["media_pm25"]), 0
+        )
+        np.testing.assert_allclose(curva_exportada, curva_esperada)
+
+    temporario.replace(destino)
+
+print(f"Modelo salvo em {destino}")
+print("Curva conferida com sucesso.")
+
+RESULTADO:
+Modelo salvo em C:\Users\crisv\Documents\PIT\Terceiro periodo\Projeto_final\models\aeris_cvae_lambda3.npz
+Curva conferida com sucesso.
