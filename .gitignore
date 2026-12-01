@@ -80,3 +80,15 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.example.json
+
+# AERIS 2.0 - Arquivos locais
+/mlflow.db
+/mlflow.db-journal
+/mlflow.db-wal
+/mlflow.db-shm
+*_backup.py
+*_backup.js
+*_backup.html
+*_backup.css
+/htmlcov_producao/
+/htmlcov_final/

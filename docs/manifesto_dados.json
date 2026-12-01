@@ -1,0 +1,171 @@
+{
+    "projeto": "AERIS 2.0",
+    "versao_manifesto": "1.0",
+    "gerado_em_utc": "2026-11-30T23:27:46.649427+00:00",
+    "fonte": {
+        "dataset": "Beijing Multi-Site Air Quality",
+        "autor": "Song Chen",
+        "ano": 2017,
+        "repositorio": "UCI Machine Learning Repository",
+        "doi": "10.24432/C5RK5G",
+        "url": "https://doi.org/10.24432/C5RK5G",
+        "licenca": "CC BY 4.0",
+        "url_licenca": "https://creativecommons.org/licenses/by/4.0/",
+        "periodo_inicio": "2013-03-01",
+        "periodo_fim": "2017-02-28",
+        "frequencia_original": "Horaria",
+        "estacoes": 12
+    },
+    "escopo_modelagem": {
+        "estacao": "Aotizhongxin",
+        "registros_originais": 35064,
+        "alvo": "PM2.5",
+        "unidade_alvo": "ug/m3",
+        "condicoes": {
+            "TEMP": "Temperatura em graus Celsius",
+            "WSPM": "Velocidade do vento em m/s"
+        },
+        "horas_por_cenario": 24,
+        "imputacao": false,
+        "particionamento": "Cronologico"
+    },
+    "camadas": {
+        "bronze": {
+            "formato": "csv",
+            "quantidade_arquivos": 12,
+            "tamanho_total_bytes": 32508303,
+            "arquivos": [
+                {
+                    "caminho": "data/raw/PRSA_Data_20130301-20170228/PRSA_Data_Aotizhongxin_20130301-20170228.csv",
+                    "tamanho_bytes": 2835916,
+                    "sha256": "a94fbcfc71708b6ffdc033360163d91efb7f675e496f6b5860929aa96b96351b"
+                },
+                {
+                    "caminho": "data/raw/PRSA_Data_20130301-20170228/PRSA_Data_Changping_20130301-20170228.csv",
+                    "tamanho_bytes": 2722295,
+                    "sha256": "a2e21402a6d95fb7043f87959e6e3dcbecb957aac356a6f8028a85b047c772e7"
+                },
+                {
+                    "caminho": "data/raw/PRSA_Data_20130301-20170228/PRSA_Data_Dingling_20130301-20170228.csv",
+                    "tamanho_bytes": 2675856,
+                    "sha256": "3d8dff81f18a80d9f455876a785642bffe1e9b9924ec1e6b7ce8cca790432eeb"
+                },
+                {
+                    "caminho": "data/raw/PRSA_Data_20130301-20170228/PRSA_Data_Dongsi_20130301-20170228.csv",
+                    "tamanho_bytes": 2636684,
+                    "sha256": "9c0020214425e5ee2a64d42f97a1f632e1d8f6b53ad50edd85a686cc7999f27e"
+                },
+                {
+                    "caminho": "data/raw/PRSA_Data_20130301-20170228/PRSA_Data_Guanyuan_20130301-20170228.csv",
+                    "tamanho_bytes": 2695860,
+                    "sha256": "59390fee3b032597b387491f5230e7edb90a8558e30217ebd6d9befbe669fbf9"
+                },
+                {
+                    "caminho": "data/raw/PRSA_Data_20130301-20170228/PRSA_Data_Gucheng_20130301-20170228.csv",
+                    "tamanho_bytes": 2654625,
+                    "sha256": "10ae48801ea55869fee56a48b885fb1127859c130551888d71673f34216ba951"
+                },
+                {
+                    "caminho": "data/raw/PRSA_Data_20130301-20170228/PRSA_Data_Huairou_20130301-20170228.csv",
+                    "tamanho_bytes": 2641027,
+                    "sha256": "812dcbe848b3ba2c2d25731064797bff803c46eb0c602156a1fa044df136dc26"
+                },
+                {
+                    "caminho": "data/raw/PRSA_Data_20130301-20170228/PRSA_Data_Nongzhanguan_20130301-20170228.csv",
+                    "tamanho_bytes": 2839705,
+                    "sha256": "572cf87b65ef543cd55d3a711b28474def224a46b0ec3fc8add8aaf13b67a487"
+                },
+                {
+                    "caminho": "data/raw/PRSA_Data_20130301-20170228/PRSA_Data_Shunyi_20130301-20170228.csv",
+                    "tamanho_bytes": 2620654,
+                    "sha256": "520b59e4ead3b0cfe7f1ed673e30275de8441e999db6f413d5172d2277b8c15a"
+                },
+                {
+                    "caminho": "data/raw/PRSA_Data_20130301-20170228/PRSA_Data_Tiantan_20130301-20170228.csv",
+                    "tamanho_bytes": 2655061,
+                    "sha256": "0743e34799cf1ee36195b73321b91baa5625276532e7263c588f68cdef3b4daa"
+                },
+                {
+                    "caminho": "data/raw/PRSA_Data_20130301-20170228/PRSA_Data_Wanliu_20130301-20170228.csv",
+                    "tamanho_bytes": 2659544,
+                    "sha256": "0b1a6d754a07f0def2f55434ddfa3870dcd0063b7f766a6f66b6c11bb05a377a"
+                },
+                {
+                    "caminho": "data/raw/PRSA_Data_20130301-20170228/PRSA_Data_Wanshouxigong_20130301-20170228.csv",
+                    "tamanho_bytes": 2871076,
+                    "sha256": "ab1d6a356d6997a45f6d657ad47de1e05a4a08d4a7015b38a329a90665ab74d0"
+                }
+            ],
+            "registros": 420768
+        },
+        "silver": {
+            "formato": "parquet",
+            "quantidade_arquivos": 1,
+            "tamanho_total_bytes": 438214,
+            "arquivos": [
+                {
+                    "caminho": "data/silver/aeris_horario.parquet",
+                    "tamanho_bytes": 438214,
+                    "sha256": "a16cf7919dda6815a6c033219caf4f3a1fbdcf120c7f5923ff822134bb19b51b"
+                }
+            ],
+            "registros": 34119,
+            "registros_removidos": 945,
+            "valores_ausentes": 0
+        },
+        "gold": {
+            "formato": "parquet",
+            "quantidade_arquivos": 1,
+            "tamanho_total_bytes": 100061,
+            "arquivos": [
+                {
+                    "caminho": "data/gold/aeris_diario.parquet",
+                    "tamanho_bytes": 100061,
+                    "sha256": "9c2b69e7d5a13bc9a4940b57c61c65602797d92b1737dbd8139c75dedc34834a"
+                }
+            ],
+            "dias_completos": 1255,
+            "particoes": {
+                "treino": 878,
+                "teste": 189,
+                "validacao": 188
+            },
+            "valores_ausentes": 0
+        },
+        "processed_compatibilidade_cvae": {
+            "formato": "npz",
+            "quantidade_arquivos": 1,
+            "tamanho_total_bytes": 53314,
+            "arquivos": [
+                {
+                    "caminho": "data/processed/aeris_dias_completos.npz",
+                    "tamanho_bytes": 53314,
+                    "sha256": "084ed2bc160031c232f204b368952a1991f0b1f73f74a1621e0e88453c0cfc97"
+                }
+            ]
+        }
+    },
+    "big_data_5vs": {
+        "volume": "420768 registros horarios.",
+        "velocidade": "Frequencia horaria e processamento em lote.",
+        "variedade": "Dados ambientais, meteorologicos e temporais.",
+        "veracidade": "Limpeza, validacao, controle de qualidade e hashes.",
+        "valor": "Geracao de cenarios sinteticos de qualidade do ar."
+    },
+    "governanca": {
+        "versionamento_codigo": "Git",
+        "versionamento_dados": "DVC",
+        "rastreamento_experimentos": "MLflow",
+        "armazenamento_dvc": "Remote local",
+        "pipeline": "pipeline_dados.py"
+    },
+    "limitacoes": [
+        "Volume moderado de dados.",
+        "Processamento em lote, sem streaming.",
+        "Modelagem restrita a uma estacao.",
+        "Dados historicos, sem monitoramento em tempo real.",
+        "Remocao de dias incompletos pode introduzir vies.",
+        "Cenarios sinteticos nao sao previsoes exatas.",
+        "Armazenamento DVC local, sem acesso remoto externo."
+    ]
+}

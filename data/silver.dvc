@@ -1,0 +1,6 @@
+outs:
+- md5: cb4a0988ce8e539468bf963847f867f4.dir
+  size: 438214
+  nfiles: 1
+  hash: md5
+  path: silver
