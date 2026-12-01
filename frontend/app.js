@@ -11,6 +11,11 @@ const HORAS = Array.from({ length: 24 }, (_, hora) =>
   `${String(hora).padStart(2, "0")}h`
 );
 const formato = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
+const formatoCondicao = new Intl.NumberFormat("pt-BR", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
+
 const EXEMPLO = "Gere três cenários para 18 °C e vento de 2 m/s.";
 
 let modelo;
@@ -99,13 +104,28 @@ function atualizarGrafico(curvas) {
       scales: {
         x: {
           grid: { display: false },
-          ticks: { maxTicksLimit: 7 },
+          ticks: {
+            autoSkip: false,
+            minRotation: 0,
+            maxRotation: 0,
+            color: cor("--tinta"),
+            font: { size: 13 },
+            callback: function(valor, indice) {
+              return indice % 3 === 0
+                ? this.getLabelForValue(valor)
+                : "";
+            }
+          },
           title: { display: true, text: "Hora do dia" },
         },
         y: {
           beginAtZero: true,
           grid: { color: cor("--linha") },
-          ticks: { maxTicksLimit: 6 },
+          ticks: {
+            maxTicksLimit: 6,
+            color: cor("--tinta"),
+            font: { size: 13 }
+          },
           title: { display: true, text: "PM2,5 (µg/m³)" },
         },
       },
@@ -138,6 +158,22 @@ function linhaTabela(valores, tag = "td") {
 function renderizar(atual, base = null) {
   atualizarGrafico(atual.curvas);
   $("condicoes-atuais").textContent = descrever(atual);
+  $("condicoes-atuais").hidden = true;
+
+  $("valor-temperatura").textContent =
+    `${formatoCondicao.format(atual.temperatura)} \u00b0C`;
+
+  $("valor-vento").textContent =
+    `Vento de ${formatoCondicao.format(atual.vento)} m/s`;
+
+  $("chip-temperatura").hidden = false;
+  $("chip-vento").hidden = false;
+
+  $("temperatura").value = atual.temperatura;
+  $("vento").value = atual.vento;
+
+  document.querySelector(".resultados-grid")
+    .classList.toggle("comparacao", Boolean(base));
   $("titulo-picos").textContent = base ? "Comparação de picos" : "Picos por cenário";
   $("base-comparacao").hidden = !base;
   $("base-comparacao").textContent = base ? `Rodada anterior · ${descrever(base)}` : "";
@@ -379,19 +415,45 @@ async function iniciar() {
 
     modelo = await resposta.json();
     $("estacao").textContent = modelo.estacao;
-    $("temperatura").value = modelo.media_clima[0].toFixed(1);
-    $("vento").value = modelo.media_clima[1].toFixed(2);
+    $("temperatura").value = 18;
+    $("vento").value = 2;
 
     Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
     renderizar(simular($("temperatura").valueAsNumber, $("vento").valueAsNumber));
 
     document.querySelectorAll("fieldset").forEach(campo => { campo.disabled = false; });
-    $("estado").textContent = "Modelo pronto";
+    $("estado").textContent = "Modelo carregado";
     $("estado").dataset.pronto = "sim";
   } catch (erro) {
     $("estado").textContent = "Modelo indisponível";
     avisar(erro.message);
   }
 }
+
+// Navegacao da interface
+
+document.querySelectorAll(".nav-link").forEach(link => {
+
+  link.addEventListener("click", () => {
+
+    document.querySelectorAll(".nav-link").forEach(item => {
+      item.classList.remove("ativo");
+      item.removeAttribute("aria-current");
+    });
+
+    link.classList.add("ativo");
+    link.setAttribute("aria-current", "location");
+
+    const destino = document.querySelector(
+      link.getAttribute("href")
+    );
+
+    if (destino && destino.tagName === "DETAILS") {
+      destino.open = true;
+    }
+
+  });
+
+});
 
 iniciar();
