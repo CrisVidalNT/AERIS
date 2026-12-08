@@ -22,3 +22,16 @@
 
 !models/
 !models/aeris_cvae_lambda3.npz
+
+# AERIS: geracao textual v05
+!linguagem_generativa/
+!linguagem_generativa/modelo.py
+!linguagem_generativa/treinar_ampliado_v05.py
+!linguagem_generativa/inferencia_v05.py
+!linguagem_generativa/api_generativa.py
+!models/linguagem/
+!models/linguagem/ajustes/
+!models/linguagem/ajustes/ampliado_v05_20261208_130910_057834/
+!models/linguagem/ajustes/ampliado_v05_20261208_130910_057834/classificador.pt
+!models/linguagem/ajustes/ampliado_v05_20261208_130910_057834/decoder.pt
+!models/linguagem/ajustes/ampliado_v05_20261208_130910_057834/politica.json

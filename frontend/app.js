@@ -97,7 +97,7 @@ function atualizarGrafico(curvas) {
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      animation: false,
+      animation: matchMedia("(prefers-reduced-motion: reduce)").matches ? false : { duration: 360 },
       locale: "pt-BR",
       color: cor("--apoio"),
       interaction: { mode: "index", intersect: false },
@@ -109,7 +109,7 @@ function atualizarGrafico(curvas) {
             minRotation: 0,
             maxRotation: 0,
             color: cor("--tinta"),
-            font: { size: 13 },
+            font: { size: 11 },
             callback: function(valor, indice) {
               return indice % 3 === 0
                 ? this.getLabelForValue(valor)
@@ -124,7 +124,7 @@ function atualizarGrafico(curvas) {
           ticks: {
             maxTicksLimit: 6,
             color: cor("--tinta"),
-            font: { size: 13 }
+            font: { size: 11 }
           },
           title: { display: true, text: "PM2,5 (µg/m³)" },
         },
@@ -201,6 +201,15 @@ function renderizar(atual, base = null) {
   tabela.tHead.replaceChildren(linhaTabela(colunas, "th"));
   tabela.tBodies[0].replaceChildren(...linhas);
   ultimaSimulacao = atual;
+  atualizarVisao(atual);
+  if (base) exibirComparacao(base, atual);
+  else if (comparisonBase) {
+    comparisonBase = null;
+    if (comparisonChart) { comparisonChart.destroy(); comparisonChart = null; }
+    $("compare-empty").hidden = false;
+    $("compare-content").hidden = true;
+    $("compare-caption").textContent = "Gere uma comparação para visualizar os resultados.";
+  }
 }
 
 function lerCondicoes(texto) {
@@ -430,30 +439,218 @@ async function iniciar() {
   }
 }
 
-// Navegacao da interface
+// Navigation and derived visualizations (no changes to model math).
+let comparisonChart = null;
+let comparisonBase = null;
+function atualizarVisao(atual) {
+  const picos = atual.curvas.map(encontrarPico);
+  const maior = Math.max(...picos.map(p => p.valor));
+  const idx = picos.findIndex(p => p.valor === maior);
+  const medias = HORAS.map((_, i) => atual.curvas.reduce((a, c) => a + c[i], 0) / atual.curvas.length);
+  const media = medias.reduce((a,b) => a+b,0) / medias.length;
+  function metrica(id, valor) {
+    const el = $(id); el.textContent = formato.format(valor);
+    const unidade = document.createElement("small"); unidade.textContent = "µg/m³"; el.append(unidade);
+  }
+  metrica("overview-peak", maior); metrica("overview-mean", media);
+  $("overview-peak-meta").textContent = `${NOMES[idx]} · ${picos[idx].hora}`;
+  $("overview-condition").textContent = descrever(atual);
+  const max = Math.max(1,...medias);
+  $("spark-path").setAttribute("d", medias.map((v,i) => `${i ? "L" : "M"}${4 + 272*i/23},${60 - 55*v/max}`).join(" "));
+  $("compare-base").textContent = `Referência: ${descrever(atual)}`;
+  $("compare-temp").value = atual.temperatura;
+  $("compare-wind").value = atual.vento;
+}
+function exibirComparacao(base, atual) {
+  comparisonBase = base;
+  $("compare-empty").hidden = true;
+  $("compare-content").hidden = false;
+  $("compare-caption").textContent = `${descrever(base)} → ${descrever(atual)}`;
+  const linhas = atual.curvas.map((c,i) => {
+    const a = encontrarPico(base.curvas[i]), b = encontrarPico(c);
+    return linhaTabela([NOMES[i], formato.format(a.valor), a.hora, formato.format(b.valor), b.hora, formato.format(b.valor-a.valor)]);
+  });
+  $("compare-table").tHead.replaceChildren(linhaTabela(["Cenário","Pico anterior","Hora","Novo pico","Hora","Δ (µg/m³)"],"th"));
+  $("compare-table").tBodies[0].replaceChildren(...linhas);
+  if (comparisonChart) comparisonChart.destroy();
+  comparisonChart = new Chart($("compare-chart"), {
+    type: "line", data: {labels: HORAS, datasets: [base,atual].flatMap((sim,j) => sim.curvas.map((c,i) => ({label: `${NOMES[i]} · ${j ? "novo" : "referência"}`,data:c,borderColor:CORES[i],borderDash:j?[]:[5,5],borderWidth:j?2:1.5,pointRadius:0,tension:0})))},
+    options: {responsive:true,maintainAspectRatio:false,animation:matchMedia("(prefers-reduced-motion: reduce)").matches?false:{duration:350},interaction:{mode:"index",intersect:false},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:8}},y:{beginAtZero:true,grid:{color:cor("--linha")},title:{display:true,text:"PM2,5 (µg/m³)"}}},plugins:{legend:{display:true,labels:{boxWidth:18,font:{size:10}}}}}
+  });
+}
+$("form-compare").addEventListener("submit", e => {
+  e.preventDefault(); avisar();
+  try {
+    if (!ultimaSimulacao) throw new Error("Gere uma simulação primeiro.");
+    const base = ultimaSimulacao;
+    const atual = simular($("compare-temp").valueAsNumber, $("compare-wind").valueAsNumber, base.latentes);
+    renderizar(atual, base);
+  } catch(e) { avisar(e.message); }
+});
+const paginas = {inicio:"Visão geral",simulacao:"Simulação ambiental",analise:"Análise de cenários","geracao-textual":"Converse com a AERIS",sobre:"Sobre a AERIS"};
+function mostrarPagina() {
+  const hash = location.hash.slice(1);
+  const id = Object.hasOwn(paginas, hash) ? hash : "inicio";
+  document.querySelectorAll("[data-page]").forEach(el => {el.hidden = el.id !== id;});
+  document.querySelectorAll(".nav-link").forEach(link => {
+    const ativo = link.dataset.view === id;
+    link.classList.toggle("ativo", ativo);
+    if (ativo) link.setAttribute("aria-current","page"); else link.removeAttribute("aria-current");
+  });
+  $("page-name").textContent = paginas[id];
+  document.body.classList.remove("mobile-menu");
+  $("menu-toggle").setAttribute("aria-expanded",String(!matchMedia("(max-width:850px)").matches && !document.body.classList.contains("sidebar-collapsed")));
+  window.scrollTo(0,0);
+  requestAnimationFrame(() => { if(id === "simulacao" && grafico) grafico.resize(); if(id === "analise" && comparisonChart) comparisonChart.resize(); });
+}
+$("menu-toggle").addEventListener("click", () => {
+  const mobile = matchMedia("(max-width:850px)").matches;
+  const cls = mobile ? "mobile-menu" : "sidebar-collapsed";
+  const on = document.body.classList.toggle(cls);
+  $("menu-toggle").setAttribute("aria-expanded",String(mobile ? on : !on));
+  setTimeout(() => {if(grafico && !$("simulacao").hidden) grafico.resize(); if(comparisonChart && !$("analise").hidden) comparisonChart.resize();},250);
+});
+window.addEventListener("hashchange", mostrarPagina);
+mostrarPagina();
+iniciar();
 
-document.querySelectorAll(".nav-link").forEach(link => {
+// AERIS: GERACAO TEXTUAL V05
 
-  link.addEventListener("click", () => {
+(function () {
 
-    document.querySelectorAll(".nav-link").forEach(item => {
-      item.classList.remove("ativo");
-      item.removeAttribute("aria-current");
-    });
+    function inicializarGeracao() {
 
-    link.classList.add("ativo");
-    link.setAttribute("aria-current", "location");
+        const formulario = document.getElementById("gen-formulario");
+        const campo = document.getElementById("gen-pergunta");
+        const botao = document.getElementById("gen-enviar");
+        const mensagens = document.getElementById("gen-mensagens");
+        const estado = document.getElementById("gen-estado");
 
-    const destino = document.querySelector(
-      link.getAttribute("href")
-    );
+        if (!formulario || !campo || !botao || !mensagens || !estado) {
+            return;
+        }
 
-    if (destino && destino.tagName === "DETAILS") {
-      destino.open = true;
+        let processando = false;
+        const boasVindas = document.getElementById("chat-welcome");
+        const reset = document.getElementById("new-chat");
+        const contador = document.getElementById("char-count");
+        const contar = () => { contador.textContent = `${campo.value.length}/500`; };
+        campo.addEventListener("input", contar);
+        document.querySelectorAll("[data-prompt]").forEach(b => b.addEventListener("click", () => {
+            if (processando) return;
+            campo.value = b.dataset.prompt; contar(); formulario.requestSubmit();
+        }));
+        reset.addEventListener("click", () => {
+            if (processando) return;
+            mensagens.replaceChildren(boasVindas); boasVindas.hidden = false;
+            campo.value = ""; contar(); campo.focus();
+        });
+
+        function adicionarMensagem(autor, texto, tipo) {
+
+            const mensagem = document.createElement("div");
+            mensagem.className = "gen-mensagem " + tipo;
+
+            const titulo = document.createElement("strong");
+            titulo.textContent = autor;
+
+            const conteudo = document.createElement("p");
+            conteudo.textContent = texto;
+
+            mensagem.append(titulo, conteudo);
+            mensagens.appendChild(mensagem);
+
+            mensagens.scrollTop = mensagens.scrollHeight;
+        }
+
+        formulario.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            if (processando) return;
+
+            const pergunta = campo.value.trim();
+
+            if (!pergunta) return;
+
+            processando = true;
+            boasVindas.hidden = true;
+            reset.disabled = true;
+
+            adicionarMensagem("Você", pergunta, "gen-usuario");
+
+            campo.value = ""; contar();
+            campo.disabled = true;
+            botao.disabled = true;
+            estado.textContent = "AERIS está processando sua pergunta...";
+
+            try {
+
+                const resposta = await fetch("/api/gerar", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ pergunta })
+                });
+
+                if (!resposta.ok) {
+                    throw new Error("API indisponível");
+                }
+
+                const dados = await resposta.json();
+
+                if (typeof dados.resposta !== "string") {
+                    throw new Error("Resposta inválida");
+                }
+
+                adicionarMensagem(
+                    "AERIS",
+                    dados.resposta,
+                    "gen-aeris"
+                );
+
+            } catch (erro) {
+
+                adicionarMensagem(
+                    "Sistema",
+                    "Não foi possível processar sua pergunta. Tente novamente.",
+                    "gen-aeris"
+                );
+
+            } finally {
+
+                processando = false;
+                reset.disabled = false;
+                campo.disabled = false;
+                botao.disabled = false;
+                estado.textContent = "";
+                campo.focus();
+            }
+        });
+
+        campo.addEventListener("keydown", function (event) {
+
+            if (event.key === "Enter" &&
+                !event.shiftKey &&
+                !event.isComposing) {
+
+                event.preventDefault();
+                formulario.requestSubmit();
+            }
+        });
     }
 
-  });
+    if (document.readyState === "loading") {
 
-});
+        document.addEventListener(
+            "DOMContentLoaded",
+            inicializarGeracao
+        );
 
-iniciar();
+    } else {
+
+        inicializarGeracao();
+    }
+
+})();

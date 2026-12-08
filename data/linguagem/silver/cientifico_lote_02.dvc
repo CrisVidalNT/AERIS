@@ -1,0 +1,6 @@
+outs:
+- md5: 01df7ea9177c52a20f14256a6b0e0cb8.dir
+  size: 109035
+  nfiles: 1
+  hash: md5
+  path: cientifico_lote_02

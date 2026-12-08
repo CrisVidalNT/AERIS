@@ -58,7 +58,7 @@ async def monitorar_requisicoes(
 
     endpoint = request.url.path
 
-    if endpoint not in ["/api/chat", "/health"]:
+    if endpoint not in ["/api/chat", "/api/gerar", "/health", "/health/generativa"]:
         return await call_next(request)
 
     inicio = perf_counter()
@@ -145,6 +145,12 @@ def health_check():
         "chat": "carregado",
         "componentes": verificacoes
     }
+
+
+# AERIS: geracao textual v05
+from linguagem_generativa.api_generativa import router as router_generativo
+
+app.include_router(router_generativo)
 
 
 # Disponibilizar a interface original

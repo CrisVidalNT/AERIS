@@ -382,3 +382,48 @@ baseline historico. A avaliacao espacial utiliza
 outra estacao da mesma regiao e base de dados.
 
 [Resultados completos](docs/avaliacao_espacial_cvae.json)
+
+<!-- AERIS-LINGUAGEM-V05 -->
+
+## Geração textual experimental - v05
+
+A AERIS incorpora uma arquitetura neural própria
+de geração textual especializada em qualidade do ar,
+química atmosférica e inteligência artificial.
+
+| Indicador | Resultado |
+|---|---:|
+| Conceitos | 48 |
+| Perguntas de treinamento | 480 |
+| Perguntas de validação | 48 |
+| Parâmetros da arquitetura textual | 335.865 |
+| Parâmetros dos modelos integrados | 360.802 |
+| Acurácia na validação textual | 83,33% |
+| Fidelidade canônica | 100% |
+| Testes automatizados | 29 aprovados |
+
+A arquitetura combina classificação lexical neural,
+política de abstenção e Transformer Decoder treinado
+com pesos próprios.
+
+A interface web apresenta simulação ambiental,
+comparação de cenários e geração textual.
+
+### Documentação complementar
+
+- [Arquitetura neural](docs/linguagem/ARQUITETURA.md)
+- [Histórico experimental](docs/linguagem/EXPERIMENTOS.md)
+- [Engenharia de dados](docs/linguagem/DATASET.md)
+- [Avaliação e limitações](docs/linguagem/AVALIACAO.md)
+- [Reprodutibilidade](docs/linguagem/REPRODUTIBILIDADE.md)
+
+### Limitações
+
+O sistema é experimental e especializado em um domínio
+restrito. Não substitui instrumentos de monitoramento,
+avaliações profissionais ou previsões meteorológicas.
+
+A revisão humana do corpus e a avaliação independente
+da versão ampliada permanecem como trabalhos futuros.
+
+<!-- FIM-AERIS-LINGUAGEM-V05 -->

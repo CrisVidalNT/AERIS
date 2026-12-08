@@ -1,0 +1,12 @@
+{
+  "limite_probabilidade": 0.0,
+  "limite_margem": 0.7,
+  "bloquear_tudo": false,
+  "corretas_aceitas": 16,
+  "incorretas_aceitas": 0,
+  "externas_aceitas": 0,
+  "sha256_decoder": "8b43cee7116a09f801a98c241199ab574892bdf4a138e7dd7fb4c214506a8fdf",
+  "sha256_classificador": "2f5b7a073236045d5513c07893e1e35ce3feea61c9549547dc8431fa0c19b44b",
+  "sha256_validacao": "0c1873b3ad2a7f0a5aea5f687dba5a9c11695f29412c949e747c7e50777830a6",
+  "sha256_calibracao_externa": "2c1757d4bcd8008ef2e8380ec555ea4ab6edb46b20739d3e9245018330f0bc43"
+}

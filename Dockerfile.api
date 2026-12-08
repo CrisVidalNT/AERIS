@@ -23,6 +23,15 @@ COPY mini_transformer/chat/experimento_2/modelo_chat_exp2.pt ./mini_transformer/
 
 COPY models/aeris_cvae_lambda3.npz ./models/
 
+# AERIS: geracao textual v05
+
+ENV OMP_NUM_THREADS=4
+ENV MKL_NUM_THREADS=4
+
+COPY linguagem_generativa/modelo.py linguagem_generativa/treinar_ampliado_v05.py linguagem_generativa/inferencia_v05.py linguagem_generativa/api_generativa.py ./linguagem_generativa/
+
+COPY models/linguagem/ajustes/ampliado_v05_20261208_130910_057834/classificador.pt models/linguagem/ajustes/ampliado_v05_20261208_130910_057834/decoder.pt models/linguagem/ajustes/ampliado_v05_20261208_130910_057834/politica.json ./models/linguagem/ajustes/ampliado_v05_20261208_130910_057834/
+
 EXPOSE 8001
 
 HEALTHCHECK --interval=15s --timeout=5s --start-period=30s --retries=3 CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)"
